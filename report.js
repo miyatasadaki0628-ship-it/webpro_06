@@ -17,6 +17,12 @@ function nextId( array ) {
   return max + 1;
 }
 
+// トップページ（3つのアプリへのリンク）
+app.get("/", (req, res) => {
+  res.render('index');
+});
+
+
 // ============================================================
 // 1. 好きな豆乳アプリ
 // ============================================================
@@ -140,6 +146,72 @@ app.post("/lol/update/:number", (req, res) => {
   lol[req.params.number].culprit = req.body.culprit;
   lol[req.params.number].comment = req.body.comment;
   res.redirect('/lol');
+});
+
+
+// ============================================================
+// 3. ナイトレイン夜の王アプリ
+// ============================================================
+
+let nightlord = [
+  { id:1, name:"グラディウス", status:"撃破済み", tries:3, memo:"" },
+  { id:2, name:"エデレ", status:"未撃破", tries:0, memo:"" },
+  { id:3, name:"グノスター", status:"未撃破", tries:0, memo:"" },
+  { id:4, name:"マリス", status:"未撃破", tries:0, memo:"" },
+  { id:5, name:"リブラ", status:"未撃破", tries:0, memo:"" },
+  { id:6, name:"フルゴール", status:"未撃破", tries:0, memo:"" },
+  { id:7, name:"カリゴ", status:"未撃破", tries:0, memo:"" },
+  { id:8, name:"ナメレス", status:"未撃破", tries:0, memo:"" },
+];
+
+// 一覧
+app.get("/nightlord", (req, res) => {
+  res.render('nightlord/list', {data: nightlord} );
+});
+
+// Create（新規登録のフォームを表示）
+app.get("/nightlord/create", (req, res) => {
+  res.render('nightlord/new');
+});
+
+// Read（詳細表示）
+app.get("/nightlord/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = nightlord[ number ];
+  res.render('nightlord/detail', {id: number, data: detail} );
+});
+
+// Delete（削除）
+app.get("/nightlord/delete/:number", (req, res) => {
+  nightlord.splice( req.params.number, 1 );
+  res.redirect('/nightlord');
+});
+
+// Create（新規登録の処理）
+app.post("/nightlord", (req, res) => {
+  const id = nextId( nightlord );
+  const name = req.body.name;
+  const status = req.body.status;
+  const tries = Number( req.body.tries );
+  const memo = req.body.memo;
+  nightlord.push( { id: id, name: name, status: status, tries: tries, memo: memo } );
+  res.redirect('/nightlord');
+});
+
+// Edit（編集フォームを表示）
+app.get("/nightlord/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = nightlord[ number ];
+  res.render('nightlord/edit', {id: number, data: detail} );
+});
+
+// Update（更新の処理）
+app.post("/nightlord/update/:number", (req, res) => {
+  nightlord[req.params.number].name = req.body.name;
+  nightlord[req.params.number].status = req.body.status;
+  nightlord[req.params.number].tries = Number( req.body.tries );
+  nightlord[req.params.number].memo = req.body.memo;
+  res.redirect('/nightlord');
 });
 
 

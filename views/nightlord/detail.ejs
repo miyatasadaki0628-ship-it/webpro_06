@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %>の詳細</h2>
+  <table border="1">
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>名前</td><td><%= data.name %></td></tr>
+    <tr><td>状態</td><td><%= data.status %></td></tr>
+    <tr><td>挑戦回数</td><td><%= data.tries %></td></tr>
+    <tr><td>攻略メモ</td><td><%= data.memo %></td></tr>
+  </table>
+  <p>
+    <a href="/nightlord/edit/<%= id %>">編集</a>
+    <a href="/nightlord/delete/<%= id %>">削除</a>
+    <a href="/nightlord">一覧に戻る</a>
+  </p>
+</body>
+</html>
