@@ -17,6 +17,11 @@ function nextId( array ) {
   return max + 1;
 }
 
+// IDから，そのデータが配列の何番目にあるかを探す（見つからなければ -1）
+function findIndexById( array, id ) {
+  return array.findIndex( (row) => row.id == id );
+}
+
 // トップページ（3つのアプリへのリンク）
 app.get("/", (req, res) => {
   res.render('index');
@@ -46,15 +51,16 @@ app.get("/soymilk/create", (req, res) => {
 });
 
 // Read（詳細表示）
-app.get("/soymilk/:number", (req, res) => {
-  const number = req.params.number;
-  const detail = soymilk[ number ];
-  res.render('soymilk/detail', {id: number, data: detail} );
+app.get("/soymilk/:id", (req, res) => {
+  const index = findIndexById( soymilk, req.params.id );
+  if( index == -1 ) return res.status(404).send('データが見つかりません');
+  res.render('soymilk/detail', {data: soymilk[ index ]} );
 });
 
 // Delete（削除）
-app.get("/soymilk/delete/:number", (req, res) => {
-  soymilk.splice( req.params.number, 1 );
+app.get("/soymilk/delete/:id", (req, res) => {
+  const index = findIndexById( soymilk, req.params.id );
+  if( index != -1 ) soymilk.splice( index, 1 );
   res.redirect('/soymilk');
 });
 
@@ -69,17 +75,19 @@ app.post("/soymilk", (req, res) => {
 });
 
 // Edit（編集フォームを表示）
-app.get("/soymilk/edit/:number", (req, res) => {
-  const number = req.params.number;
-  const detail = soymilk[ number ];
-  res.render('soymilk/edit', {id: number, data: detail} );
+app.get("/soymilk/edit/:id", (req, res) => {
+  const index = findIndexById( soymilk, req.params.id );
+  if( index == -1 ) return res.status(404).send('データが見つかりません');
+  res.render('soymilk/edit', {data: soymilk[ index ]} );
 });
 
 // Update（更新の処理）
-app.post("/soymilk/update/:number", (req, res) => {
-  soymilk[req.params.number].maker = req.body.maker;
-  soymilk[req.params.number].name = req.body.name;
-  soymilk[req.params.number].type = req.body.type;
+app.post("/soymilk/update/:id", (req, res) => {
+  const index = findIndexById( soymilk, req.params.id );
+  if( index == -1 ) return res.status(404).send('データが見つかりません');
+  soymilk[index].maker = req.body.maker;
+  soymilk[index].name = req.body.name;
+  soymilk[index].type = req.body.type;
   res.redirect('/soymilk');
 });
 
@@ -105,15 +113,16 @@ app.get("/lol/create", (req, res) => {
 });
 
 // Read（詳細表示）
-app.get("/lol/:number", (req, res) => {
-  const number = req.params.number;
-  const detail = lol[ number ];
-  res.render('lol/detail', {id: number, data: detail} );
+app.get("/lol/:id", (req, res) => {
+  const index = findIndexById( lol, req.params.id );
+  if( index == -1 ) return res.status(404).send('データが見つかりません');
+  res.render('lol/detail', {data: lol[ index ]} );
 });
 
 // Delete（削除）
-app.get("/lol/delete/:number", (req, res) => {
-  lol.splice( req.params.number, 1 );
+app.get("/lol/delete/:id", (req, res) => {
+  const index = findIndexById( lol, req.params.id );
+  if( index != -1 ) lol.splice( index, 1 );
   res.redirect('/lol');
 });
 
@@ -131,20 +140,22 @@ app.post("/lol", (req, res) => {
 });
 
 // Edit（編集フォームを表示）
-app.get("/lol/edit/:number", (req, res) => {
-  const number = req.params.number;
-  const detail = lol[ number ];
-  res.render('lol/edit', {id: number, data: detail} );
+app.get("/lol/edit/:id", (req, res) => {
+  const index = findIndexById( lol, req.params.id );
+  if( index == -1 ) return res.status(404).send('データが見つかりません');
+  res.render('lol/edit', {data: lol[ index ]} );
 });
 
 // Update（更新の処理）
-app.post("/lol/update/:number", (req, res) => {
-  lol[req.params.number].date = req.body.date;
-  lol[req.params.number].champion = req.body.champion;
-  lol[req.params.number].role = req.body.role;
-  lol[req.params.number].result = req.body.result;
-  lol[req.params.number].culprit = req.body.culprit;
-  lol[req.params.number].comment = req.body.comment;
+app.post("/lol/update/:id", (req, res) => {
+  const index = findIndexById( lol, req.params.id );
+  if( index == -1 ) return res.status(404).send('データが見つかりません');
+  lol[index].date = req.body.date;
+  lol[index].champion = req.body.champion;
+  lol[index].role = req.body.role;
+  lol[index].result = req.body.result;
+  lol[index].culprit = req.body.culprit;
+  lol[index].comment = req.body.comment;
   res.redirect('/lol');
 });
 
@@ -175,15 +186,16 @@ app.get("/nightlord/create", (req, res) => {
 });
 
 // Read（詳細表示）
-app.get("/nightlord/:number", (req, res) => {
-  const number = req.params.number;
-  const detail = nightlord[ number ];
-  res.render('nightlord/detail', {id: number, data: detail} );
+app.get("/nightlord/:id", (req, res) => {
+  const index = findIndexById( nightlord, req.params.id );
+  if( index == -1 ) return res.status(404).send('データが見つかりません');
+  res.render('nightlord/detail', {data: nightlord[ index ]} );
 });
 
 // Delete（削除）
-app.get("/nightlord/delete/:number", (req, res) => {
-  nightlord.splice( req.params.number, 1 );
+app.get("/nightlord/delete/:id", (req, res) => {
+  const index = findIndexById( nightlord, req.params.id );
+  if( index != -1 ) nightlord.splice( index, 1 );
   res.redirect('/nightlord');
 });
 
@@ -199,18 +211,20 @@ app.post("/nightlord", (req, res) => {
 });
 
 // Edit（編集フォームを表示）
-app.get("/nightlord/edit/:number", (req, res) => {
-  const number = req.params.number;
-  const detail = nightlord[ number ];
-  res.render('nightlord/edit', {id: number, data: detail} );
+app.get("/nightlord/edit/:id", (req, res) => {
+  const index = findIndexById( nightlord, req.params.id );
+  if( index == -1 ) return res.status(404).send('データが見つかりません');
+  res.render('nightlord/edit', {data: nightlord[ index ]} );
 });
 
 // Update（更新の処理）
-app.post("/nightlord/update/:number", (req, res) => {
-  nightlord[req.params.number].name = req.body.name;
-  nightlord[req.params.number].status = req.body.status;
-  nightlord[req.params.number].tries = Number( req.body.tries );
-  nightlord[req.params.number].memo = req.body.memo;
+app.post("/nightlord/update/:id", (req, res) => {
+  const index = findIndexById( nightlord, req.params.id );
+  if( index == -1 ) return res.status(404).send('データが見つかりません');
+  nightlord[index].name = req.body.name;
+  nightlord[index].status = req.body.status;
+  nightlord[index].tries = Number( req.body.tries );
+  nightlord[index].memo = req.body.memo;
   res.redirect('/nightlord');
 });
 

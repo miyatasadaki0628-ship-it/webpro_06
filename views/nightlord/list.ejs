@@ -8,15 +8,13 @@
   <h2>ナイトレイン夜の王の一覧</h2>
   <table border="1">
     <tr><th>ID</th><th>名前</th><th>状態</th><th>挑戦回数</th></tr>
-    <% let number = 0 %>
     <% for( let row of data ) { %>
     <tr>
       <td><%= row.id %></td>
-      <td><a href="/nightlord/<%= number %>"><%= row.name %></a></td>
+      <td><a href="/nightlord/<%= row.id %>"><%= row.name %></a></td>
       <td><%= row.status %></td>
       <td><%= row.tries %></td>
     </tr>
-    <% number += 1 %>
     <% } %>
   </table>
   <p><a href="/nightlord/create">夜の王を追加する</a></p>

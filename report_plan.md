@@ -12,12 +12,12 @@
 | 一覧 | GET | /○○ | 一覧を表示する |
 | 新規登録（フォーム） | GET | /○○/create | 新規登録のフォームを表示する |
 | 新規登録（処理） | POST | /○○ | データを追加して一覧に戻る |
-| 詳細表示 | GET | /○○/:number | 1件の詳細を表示する |
-| 編集（フォーム） | GET | /○○/edit/:number | 編集のフォームを表示する |
-| 更新（処理） | POST | /○○/update/:number | データを更新して一覧に戻る |
-| 削除（処理） | GET | /○○/delete/:number | データを削除して一覧に戻る |
+| 詳細表示 | GET | /○○/:id | 1件の詳細を表示する |
+| 編集（フォーム） | GET | /○○/edit/:id | 編集のフォームを表示する |
+| 更新（処理） | POST | /○○/update/:id | データを更新して一覧に戻る |
+| 削除（処理） | GET | /○○/delete/:id | データを削除して一覧に戻る |
 
-`:number` は配列の何番目か（0から数える）を表す．
+`:id` はデータのIDを表す．URLの番号と画面に表示するIDを一致させるため，配列の何番目かではなくIDで指定する．
 削除は詳細ページから行う．一覧に削除のリンクを置くと押し間違いで消してしまう恐れがあるため，詳細ページで内容を確認してから削除できるようにした．
 
 新しく登録するデータのIDは，今あるIDの最大値に1を足した値にする．授業の例の `length + 1` だと，削除したあとに登録したときにIDが重なってしまうためである．
@@ -45,7 +45,7 @@ stateDiagram-v2
     [*] --> 一覧
     一覧 : 一覧 GET /soymilk
     一覧 --> 詳細 : 商品名をクリック
-    詳細 : 詳細 GET /soymilk/:number
+    詳細 : 詳細 GET /soymilk/:id
     詳細 --> 一覧 : 一覧に戻る
     一覧 --> 新規登録 : 追加する
     新規登録 : 新規登録 GET /soymilk/create
@@ -53,12 +53,12 @@ stateDiagram-v2
     新規登録処理 : 新規登録処理 POST /soymilk
     新規登録処理 --> 一覧 : リダイレクト
     詳細 --> 編集 : 編集
-    編集 : 編集 GET /soymilk/edit/:number
+    編集 : 編集 GET /soymilk/edit/:id
     編集 --> 更新処理 : 更新
-    更新処理 : 更新処理 POST /soymilk/update/:number
+    更新処理 : 更新処理 POST /soymilk/update/:id
     更新処理 --> 一覧 : リダイレクト
     詳細 --> 削除処理 : 削除
-    削除処理 : 削除処理 GET /soymilk/delete/:number
+    削除処理 : 削除処理 GET /soymilk/delete/:id
     削除処理 --> 一覧 : リダイレクト
 ```
 
@@ -88,7 +88,7 @@ stateDiagram-v2
     [*] --> 一覧
     一覧 : 一覧 GET /lol
     一覧 --> 詳細 : 日付をクリック
-    詳細 : 詳細 GET /lol/:number
+    詳細 : 詳細 GET /lol/:id
     詳細 --> 一覧 : 一覧に戻る
     一覧 --> 新規登録 : 追加する
     新規登録 : 新規登録 GET /lol/create
@@ -96,12 +96,12 @@ stateDiagram-v2
     新規登録処理 : 新規登録処理 POST /lol
     新規登録処理 --> 一覧 : リダイレクト
     詳細 --> 編集 : 編集
-    編集 : 編集 GET /lol/edit/:number
+    編集 : 編集 GET /lol/edit/:id
     編集 --> 更新処理 : 更新
-    更新処理 : 更新処理 POST /lol/update/:number
+    更新処理 : 更新処理 POST /lol/update/:id
     更新処理 --> 一覧 : リダイレクト
     詳細 --> 削除処理 : 削除
-    削除処理 : 削除処理 GET /lol/delete/:number
+    削除処理 : 削除処理 GET /lol/delete/:id
     削除処理 --> 一覧 : リダイレクト
 ```
 
@@ -129,7 +129,7 @@ stateDiagram-v2
     [*] --> 一覧
     一覧 : 一覧 GET /nightlord
     一覧 --> 詳細 : 名前をクリック
-    詳細 : 詳細 GET /nightlord/:number
+    詳細 : 詳細 GET /nightlord/:id
     詳細 --> 一覧 : 一覧に戻る
     一覧 --> 新規登録 : 追加する
     新規登録 : 新規登録 GET /nightlord/create
@@ -137,11 +137,11 @@ stateDiagram-v2
     新規登録処理 : 新規登録処理 POST /nightlord
     新規登録処理 --> 一覧 : リダイレクト
     詳細 --> 編集 : 編集
-    編集 : 編集 GET /nightlord/edit/:number
+    編集 : 編集 GET /nightlord/edit/:id
     編集 --> 更新処理 : 更新
-    更新処理 : 更新処理 POST /nightlord/update/:number
+    更新処理 : 更新処理 POST /nightlord/update/:id
     更新処理 --> 一覧 : リダイレクト
     詳細 --> 削除処理 : 削除
-    削除処理 : 削除処理 GET /nightlord/delete/:number
+    削除処理 : 削除処理 GET /nightlord/delete/:id
     削除処理 --> 一覧 : リダイレクト
 ```

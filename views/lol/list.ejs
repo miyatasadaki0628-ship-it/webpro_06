@@ -8,16 +8,14 @@
   <h2>LoL他責記録の一覧</h2>
   <table border="1">
     <tr><th>ID</th><th>日付</th><th>チャンピオン</th><th>勝敗</th><th>戦犯のロール</th></tr>
-    <% let number = 0 %>
     <% for( let row of data ) { %>
     <tr>
       <td><%= row.id %></td>
-      <td><a href="/lol/<%= number %>"><%= row.date %></a></td>
+      <td><a href="/lol/<%= row.id %>"><%= row.date %></a></td>
       <td><%= row.champion %></td>
       <td><%= row.result %></td>
       <td><%= row.culprit %></td>
     </tr>
-    <% number += 1 %>
     <% } %>
   </table>
   <p><a href="/lol/create">試合を追加する</a></p>
