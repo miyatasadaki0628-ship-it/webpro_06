@@ -60,6 +60,21 @@ let station2 = [
   { id:7, code:"JE18", name:"蘇我駅", change:"内房線，外房線", passengers:31328, distance:43.0 },
 ];
 
+// IDから，そのデータが配列の何番目にあるかを探す（見つからなければ -1）
+function findStation( id ) {
+  return station2.findIndex( (row) => row.id == id );
+}
+
+// 新しく登録するデータのID（今あるIDの最大値 + 1）
+// length + 1 だと，削除したあとに登録したときにIDが重なるため
+function nextStationId() {
+  let max = 0;
+  for( let row of station2 ) {
+    if( row.id > max ) max = row.id;
+  }
+  return max + 1;
+}
+
 // 一覧
 app.get("/keiyo2", (req, res) => {
   res.render('keiyo2', {data: station2} );
@@ -71,46 +86,47 @@ app.get("/keiyo2/create", (req, res) => {
 });
 
 // Read（詳細表示）
-app.get("/keiyo2/:number", (req, res) => {
-  const number = req.params.number;
-  const detail = station2[ number ];
-  res.render('keiyo2_detail', {id: number, data: detail} );
+app.get("/keiyo2/:id", (req, res) => {
+  const index = findStation( req.params.id );
+  if( index == -1 ) return res.status(404).send('その駅は見つかりません');
+  res.render('keiyo2_detail', {data: station2[ index ]} );
 });
 
 // Delete（削除）
-app.get("/keiyo2/delete/:number", (req, res) => {
-  station2.splice( req.params.number, 1 );
+app.get("/keiyo2/delete/:id", (req, res) => {
+  const index = findStation( req.params.id );
+  if( index != -1 ) station2.splice( index, 1 );
   res.redirect('/keiyo2' );
 });
 
 // Create（新規登録の処理）
 app.post("/keiyo2", (req, res) => {
-  const id = station2.length + 1;
+  const id = nextStationId();
   const code = req.body.code;
   const name = req.body.name;
   const change = req.body.change;
-  const passengers = req.body.passengers;
-  const distance = req.body.distance;
+  const passengers = Number( req.body.passengers );
+  const distance = Number( req.body.distance );
   station2.push( { id: id, code: code, name: name, change: change, passengers: passengers, distance: distance } );
-  console.log( station2 );
-  res.render('keiyo2', {data: station2} );
+  res.redirect('/keiyo2' );
 });
 
 // Edit（編集フォームを表示）
-app.get("/keiyo2/edit/:number", (req, res) => {
-  const number = req.params.number;
-  const detail = station2[ number ];
-  res.render('keiyo2_edit', {id: number, data: detail} );
+app.get("/keiyo2/edit/:id", (req, res) => {
+  const index = findStation( req.params.id );
+  if( index == -1 ) return res.status(404).send('その駅は見つかりません');
+  res.render('keiyo2_edit', {data: station2[ index ]} );
 });
 
 // Update（更新の処理）
-app.post("/keiyo2/update/:number", (req, res) => {
-  station2[req.params.number].code = req.body.code;
-  station2[req.params.number].name = req.body.name;
-  station2[req.params.number].change = req.body.change;
-  station2[req.params.number].passengers = req.body.passengers;
-  station2[req.params.number].distance = req.body.distance;
-  console.log( station2 );
+app.post("/keiyo2/update/:id", (req, res) => {
+  const index = findStation( req.params.id );
+  if( index == -1 ) return res.status(404).send('その駅は見つかりません');
+  station2[index].code = req.body.code;
+  station2[index].name = req.body.name;
+  station2[index].change = req.body.change;
+  station2[index].passengers = Number( req.body.passengers );
+  station2[index].distance = Number( req.body.distance );
   res.redirect('/keiyo2' );
 });
 
