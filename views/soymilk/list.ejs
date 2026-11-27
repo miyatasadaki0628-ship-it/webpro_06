@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>好きな豆乳</title>
+</head>
+<body>
+  <h2>好きな豆乳の一覧</h2>
+  <table border="1">
+    <tr><th>ID</th><th>メーカー</th><th>商品名</th><th>種類</th></tr>
+    <% let number = 0 %>
+    <% for( let row of data ) { %>
+    <tr>
+      <td><%= row.id %></td>
+      <td><%= row.maker %></td>
+      <td><a href="/soymilk/<%= number %>"><%= row.name %></a></td>
+      <td><%= row.type %></td>
+    </tr>
+    <% number += 1 %>
+    <% } %>
+  </table>
+  <p><a href="/soymilk/create">豆乳を追加する</a></p>
+  <p><a href="/">トップに戻る</a></p>
+</body>
+</html>

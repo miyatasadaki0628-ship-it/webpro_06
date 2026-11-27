@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>豆乳の新規登録</title>
+</head>
+<body>
+  <h2>豆乳の新規登録</h2>
+  <form action="/soymilk" method="POST">
+    <table>
+    <tr>
+      <td><label for="maker">メーカー</label></td>
+      <td><input type="text" name="maker" id="maker" required></td>
+    </tr>
+    <tr>
+      <td><label for="name">商品名</label></td>
+      <td><input type="text" name="name" id="name" required></td>
+    </tr>
+    <tr>
+      <td><label for="type">種類</label></td>
+      <td><select name="type" id="type" required>
+        <option value="無調整豆乳">無調整豆乳</option>
+        <option value="調製豆乳">調製豆乳</option>
+        <option value="豆乳飲料">豆乳飲料</option>
+      </select></td>
+    </tr>
+    </table>
+    <input type="submit" value="登録">
+  </form>
+  <p><a href="/soymilk">一覧に戻る</a></p>
+</body>
+</html>
