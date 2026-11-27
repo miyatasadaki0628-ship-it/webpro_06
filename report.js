@@ -78,4 +78,69 @@ app.post("/soymilk/update/:number", (req, res) => {
 });
 
 
+// ============================================================
+// 2. LoL他責記録アプリ
+// ============================================================
+
+let lol = [
+  { id:1, date:"2026-11-20", champion:"アーリ", role:"ミッド", result:"負け", culprit:"ジャングル", comment:"ガンクが一回も来なかった" },
+  { id:2, date:"2026-11-21", champion:"アーリ", role:"ミッド", result:"勝ち", culprit:"なし", comment:"全員えらい" },
+  { id:3, date:"2026-11-22", champion:"ジンクス", role:"ボット", result:"負け", culprit:"サポート", comment:"ワードを一本も置いていなかった" },
+];
+
+// 一覧
+app.get("/lol", (req, res) => {
+  res.render('lol/list', {data: lol} );
+});
+
+// Create（新規登録のフォームを表示）
+app.get("/lol/create", (req, res) => {
+  res.render('lol/new');
+});
+
+// Read（詳細表示）
+app.get("/lol/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = lol[ number ];
+  res.render('lol/detail', {id: number, data: detail} );
+});
+
+// Delete（削除）
+app.get("/lol/delete/:number", (req, res) => {
+  lol.splice( req.params.number, 1 );
+  res.redirect('/lol');
+});
+
+// Create（新規登録の処理）
+app.post("/lol", (req, res) => {
+  const id = nextId( lol );
+  const date = req.body.date;
+  const champion = req.body.champion;
+  const role = req.body.role;
+  const result = req.body.result;
+  const culprit = req.body.culprit;
+  const comment = req.body.comment;
+  lol.push( { id: id, date: date, champion: champion, role: role, result: result, culprit: culprit, comment: comment } );
+  res.redirect('/lol');
+});
+
+// Edit（編集フォームを表示）
+app.get("/lol/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = lol[ number ];
+  res.render('lol/edit', {id: number, data: detail} );
+});
+
+// Update（更新の処理）
+app.post("/lol/update/:number", (req, res) => {
+  lol[req.params.number].date = req.body.date;
+  lol[req.params.number].champion = req.body.champion;
+  lol[req.params.number].role = req.body.role;
+  lol[req.params.number].result = req.body.result;
+  lol[req.params.number].culprit = req.body.culprit;
+  lol[req.params.number].comment = req.body.comment;
+  res.redirect('/lol');
+});
+
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

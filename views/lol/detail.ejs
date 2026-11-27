@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.date %></title>
+</head>
+<body>
+  <h2><%= data.date %>の詳細</h2>
+  <table border="1">
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>日付</td><td><%= data.date %></td></tr>
+    <tr><td>自分のチャンピオン</td><td><%= data.champion %></td></tr>
+    <tr><td>自分のロール</td><td><%= data.role %></td></tr>
+    <tr><td>勝敗</td><td><%= data.result %></td></tr>
+    <tr><td>戦犯のロール</td><td><%= data.culprit %></td></tr>
+    <tr><td>他責コメント</td><td><%= data.comment %></td></tr>
+  </table>
+  <p>
+    <a href="/lol/edit/<%= id %>">編集</a>
+    <a href="/lol/delete/<%= id %>">削除</a>
+    <a href="/lol">一覧に戻る</a>
+  </p>
+</body>
+</html>
