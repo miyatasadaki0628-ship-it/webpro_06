@@ -32,17 +32,23 @@ app.get("/", (req, res) => {
 // 1. 好きな豆乳アプリ
 // ============================================================
 
+// ランクの並び順（一覧で上に表示する順）
+const soymilkRanks = [ "殿堂入り", "お気に入り", "ふつう" ];
+
 let soymilk = [
-  { id:1, maker:"キッコーマン", name:"調製豆乳", type:"調製豆乳" },
-  { id:2, maker:"キッコーマン", name:"おいしい無調整豆乳", type:"無調整豆乳" },
-  { id:3, maker:"キッコーマン", name:"豆乳飲料 麦芽コーヒー", type:"豆乳飲料" },
-  { id:4, maker:"キッコーマン", name:"豆乳飲料 バナナ", type:"豆乳飲料" },
-  { id:5, maker:"マルサン", name:"調製豆乳", type:"調製豆乳" },
-];
+  { id:1, maker:"キッコーマン", name:"調製豆乳", type:"調製豆乳", rank:"ふつう" },
+  { id:2, maker:"キッコーマン", name:"おいしい無調整豆乳", type:"無調整豆乳", rank:"ふつう" },
+  { id:3, maker:"キッコーマン", name:"豆乳飲料 麦芽コーヒー", type:"豆乳飲料", rank:"殿堂入り" },
+  { id:4, maker:"キッコーマン", name:"豆乳飲料 バナナ", type:"豆乳飲料", rank:"ふつう" },
+  { id:5, maker:"マルサン", name:"調製豆乳", type:"調製豆乳", rank:"ふつう" },
+  { id:6, maker:"キッコーマン", name:"豆乳飲料 ココア", type:"豆乳飲料", rank:"お気に入り" },
+]
 
 // 一覧
 app.get("/soymilk", (req, res) => {
-  res.render('soymilk/list', {data: soymilk} );
+  // ランクの高い順に並べた一覧を作る（元の配列の順番は変えない）
+  const sorted = soymilk.slice().sort( (a, b) => soymilkRanks.indexOf(a.rank) - soymilkRanks.indexOf(b.rank) );
+  res.render('soymilk/list', {data: sorted} );
 });
 
 // Create（新規登録のフォームを表示）
@@ -70,7 +76,8 @@ app.post("/soymilk", (req, res) => {
   const maker = req.body.maker;
   const name = req.body.name;
   const type = req.body.type;
-  soymilk.push( { id: id, maker: maker, name: name, type: type } );
+  const rank = req.body.rank;
+  soymilk.push( { id: id, maker: maker, name: name, type: type, rank: rank } );
   res.redirect('/soymilk');
 });
 
@@ -88,6 +95,7 @@ app.post("/soymilk/update/:id", (req, res) => {
   soymilk[index].maker = req.body.maker;
   soymilk[index].name = req.body.name;
   soymilk[index].type = req.body.type;
+  soymilk[index].rank = req.body.rank;
   res.redirect('/soymilk');
 });
 

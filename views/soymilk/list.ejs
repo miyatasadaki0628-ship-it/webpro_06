@@ -7,9 +7,10 @@
 <body>
   <h2>好きな豆乳の一覧</h2>
   <table border="1">
-    <tr><th>ID</th><th>メーカー</th><th>商品名</th><th>種類</th></tr>
+    <tr><th>ランク</th><th>ID</th><th>メーカー</th><th>商品名</th><th>種類</th></tr>
     <% for( let row of data ) { %>
     <tr>
+      <td><%= row.rank %></td>
       <td><%= row.id %></td>
       <td><%= row.maker %></td>
       <td><a href="/soymilk/<%= row.id %>"><%= row.name %></a></td>

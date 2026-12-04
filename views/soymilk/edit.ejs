@@ -24,6 +24,14 @@
         <option value="豆乳飲料" <%= data.type == "豆乳飲料" ? "selected" : "" %>>豆乳飲料</option>
       </select></td>
     </tr>
+    <tr>
+      <td><label for="rank">ランク</label></td>
+      <td><select name="rank" id="rank" required>
+        <option value="殿堂入り" <%= data.rank == "殿堂入り" ? "selected" : "" %>>殿堂入り</option>
+        <option value="お気に入り" <%= data.rank == "お気に入り" ? "selected" : "" %>>お気に入り</option>
+        <option value="ふつう" <%= data.rank == "ふつう" ? "selected" : "" %>>ふつう</option>
+      </select></td>
+    </tr>
     </table>
     <input type="submit" value="更新">
   </form>
