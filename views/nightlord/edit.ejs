@@ -3,33 +3,21 @@
 <head>
   <meta charset="utf-8">
   <title><%= data.name %>の編集</title>
+  <link rel="stylesheet" href="/public/css/style.css">
 </head>
-<body>
-  <h2><%= data.name %>の編集</h2>
-  <form action="/nightlord/update/<%= data.id %>" method="POST">
-    <table>
-    <tr>
-      <td><label for="name">名前</label></td>
-      <td><input type="text" name="name" id="name" value="<%= data.name %>" required></td>
-    </tr>
-    <tr>
-      <td><label for="status">状態</label></td>
-      <td><select name="status" id="status" required>
-        <option value="未撃破" <%= data.status == "未撃破" ? "selected" : "" %>>未撃破</option>
-        <option value="撃破済み" <%= data.status == "撃破済み" ? "selected" : "" %>>撃破済み</option>
-      </select></td>
-    </tr>
-    <tr>
-      <td><label for="tries">挑戦回数</label></td>
-      <td><input type="number" name="tries" id="tries" value="<%= data.tries %>" min="0" required></td>
-    </tr>
-    <tr>
-      <td><label for="memo">攻略メモ</label></td>
-      <td><input type="text" name="memo" id="memo" value="<%= data.memo %>"></td>
-    </tr>
-    </table>
-    <input type="submit" value="更新">
-  </form>
-  <p><a href="/nightlord">一覧に戻る</a></p>
+<body class="theme-night">
+  <%- include('../partials/header', {current: 'nightlord'}) %>
+  <main>
+    <h1><%= data.name %>の編集</h1>
+    <p class="lead">攻略情報はみんなに見せる内容です．「あなたの記録」は自分の進み具合をつけるのに使ってください．</p>
+    <form class="form" action="/nightlord/update/<%= data.id %>" method="POST">
+      <%- include('form', {d: data, weaks: weaks, charas: charas}) %>
+      <div class="actions">
+        <input class="btn primary" type="submit" value="更新">
+        <a class="btn" href="/nightlord">やめる</a>
+      </div>
+    </form>
+  </main>
+  <%- include('../partials/footer') %>
 </body>
 </html>

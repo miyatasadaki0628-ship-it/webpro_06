@@ -1,0 +1,50 @@
+<%# 新規登録と編集で共通の入力欄．d は今のデータ（新規登録のときは空のデータ） %>
+<fieldset>
+  <legend>攻略情報</legend>
+
+  <label for="title">異名</label>
+  <input type="text" name="title" id="title" value="<%= d.title %>" placeholder="例：三つ首の獣" required>
+
+  <label for="name">名前</label>
+  <input type="text" name="name" id="name" value="<%= d.name %>" placeholder="例：夜の獣グラディウス" required>
+
+  <label for="weak">弱点</label>
+  <select name="weak" id="weak" required>
+    <% for( let w of weaks ) { %>
+    <option value="<%= w %>" <%= d.weak == w ? "selected" : "" %>><%= w %></option>
+    <% } %>
+  </select>
+
+  <label for="level">難しさ</label>
+  <select name="level" id="level" required>
+    <% for( let i = 1; i <= 5; i++ ) { %>
+    <option value="<%= i %>" <%= d.level == i ? "selected" : "" %>><%= "★".repeat(i) %></option>
+    <% } %>
+  </select>
+
+  <label for="chara">おすすめキャラ</label>
+  <select name="chara" id="chara" required>
+    <% for( let c of charas ) { %>
+    <option value="<%= c %>" <%= d.chara == c ? "selected" : "" %>><%= c %></option>
+    <% } %>
+  </select>
+
+  <label for="danger">注意する技</label>
+  <textarea name="danger" id="danger" rows="3" required><%= d.danger %></textarea>
+
+  <label for="tips">攻略のコツ</label>
+  <textarea name="tips" id="tips" rows="5" required><%= d.tips %></textarea>
+</fieldset>
+
+<fieldset>
+  <legend>あなたの記録</legend>
+
+  <label for="status">撃破</label>
+  <select name="status" id="status" required>
+    <option value="未撃破" <%= d.status == "未撃破" ? "selected" : "" %>>未撃破</option>
+    <option value="撃破済み" <%= d.status == "撃破済み" ? "selected" : "" %>>撃破済み</option>
+  </select>
+
+  <label for="tries">挑戦回数</label>
+  <input type="number" name="tries" id="tries" min="0" value="<%= d.tries %>" required>
+</fieldset>

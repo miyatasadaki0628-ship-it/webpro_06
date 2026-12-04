@@ -218,49 +218,111 @@ app.post("/lol/update/:id", (req, res) => {
 // 3. ナイトレイン夜の王アプリ
 // ============================================================
 
+// 夜の王の攻略データ
+// 攻略情報（弱点・注意する技・コツ）は人に教えるための内容．
+// 撃破状況（status）と挑戦回数（tries）は，サイトを読む人が自分の進み具合を記録するための欄．
+const nightWeaks = [ "炎", "雷", "聖", "魔力", "毒", "出血", "凍傷", "睡眠", "発狂", "腐敗" ];
+const nightCharas = [ "追跡者", "守護者", "鉄の目", "レディ", "無頼漢", "執行者", "復讐者", "隠者", "学者", "葬儀屋" ];
 let nightlord = [
-  { id:1, name:"グラディウス", status:"撃破済み", tries:3, memo:"" },
-  { id:2, name:"エデレ", status:"未撃破", tries:0, memo:"" },
-  { id:3, name:"グノスター", status:"未撃破", tries:0, memo:"" },
-  { id:4, name:"マリス", status:"未撃破", tries:0, memo:"" },
-  { id:5, name:"リブラ", status:"未撃破", tries:0, memo:"" },
-  { id:6, name:"フルゴール", status:"未撃破", tries:0, memo:"" },
-  { id:7, name:"カリゴ", status:"未撃破", tries:0, memo:"" },
-  { id:8, name:"ナメレス", status:"未撃破", tries:0, memo:"" },
+  { id:1, title:"三つ首の獣", name:"夜の獣グラディウス", weak:"聖", level:2, chara:"守護者",
+    danger:"突進・なぎ払い・炎のブレス．分裂している間は，3体がそれぞれ別々に襲ってくる．",
+    tips:"聖属性の攻撃を当て続けると，攻撃力と防御力が下がる．分裂中は3体が画面に収まるように逃げ，狙われている人は回避に集中する．耐久力の高いキャラだと，3体に狙われても生き残りやすい．",
+    status:"未撃破", tries:0 },
+  { id:2, title:"喰らいつく顎", name:"夜の爵エデレ", weak:"毒", level:3, chara:"追跡者",
+    danger:"噛みつき・地割れ・突進．HPが半分を切ると強くなり，雷をまとった衝撃波が続くようになる．",
+    tips:"毒が弱点で，毒にすると2回ダウンを取れる．背後から攻撃する．赤い印で狙われている人は回避に集中し，ほかの人が攻撃する．HPが半分を切ったら，衝撃波から距離を取る．",
+    status:"未撃破", tries:0 },
+  { id:3, title:"知性の蟲", name:"夜の識グノスター", weak:"炎", level:3, chara:"隠者",
+    danger:"追いかけてくる光の柱の魔法と，分裂．",
+    tips:"炎が弱点．グラディウスを倒して手に入る，炎を付ける遺物も役に立つ．予備動作が見えたら範囲から出るか，前転で抜ける．分裂したら集中攻撃するか，手分けして相手をする．",
+    status:"未撃破", tries:0 },
+  { id:4, title:"兆し", name:"深海の夜マリス", weak:"雷", level:2, chara:"鉄の目",
+    danger:"眠りにしてくる攻撃．動きが速くてトリッキー．",
+    tips:"雷の武器や技で弱点を突く．眠りの攻撃は戦技で止められるほか，睡眠への耐性を上げるアイテムも有効．3人なら鉄の目がいると比較的楽に戦える．",
+    status:"未撃破", tries:0 },
+  { id:5, title:"調律の魔物", name:"夜の魔リブラ", weak:"発狂", level:5, chara:"鉄の目",
+    danger:"力溜めを止められないと強い状態に入り，一気に全滅することがある．鐘の音の仕掛けがある．",
+    tips:"発狂が弱点だが，発狂させる手段は少ない．鐘の音のパターンを覚えて安全な場所へ動く．弓などの遠距離武器を持っていく．何をしているかを理解することが一番大事．",
+    status:"未撃破", tries:0 },
+  { id:6, title:"闇駆ける狩人", name:"夜光の騎士フルゴール", weak:"雷", level:5, chara:"追跡者",
+    danger:"広い範囲に光の槍を呼び出す技．動きが速く，見てから避けにくい．聖属性の攻撃も使う．",
+    tips:"雷を当てると，光の槍の召喚を止められる．追いかけずに，攻撃のあとの隙を殴る．物理と聖の攻撃は，ガードか前転でしのぐ．",
+    status:"未撃破", tries:0 },
+  { id:7, title:"霧の裂け目", name:"夜の霞カリゴ", weak:"炎", level:3, chara:"隠者",
+    danger:"前へのブレス，霧が出たあとの広い範囲の氷の塊，フィールド全体へのブレス．",
+    tips:"炎が弱点で，HPが多い．前へのブレスは左右に動いて避ける．氷の塊の攻撃はボスの近くにいると安全．全体へのブレスは氷の柱の陰に隠れてやり過ごす．",
+    status:"未撃破", tries:0 },
+  { id:8, title:"夜を象る者", name:"ナメレス", weak:"聖", level:4, chara:"守護者",
+    danger:"小さな爆発のあと，空に飛び上がって爆発を伴う叩きつけをしてくる．",
+    tips:"夜の王を4体倒すと挑める最後のボス．聖が弱点．小さな爆発を避けたら，飛び上がった時点で離れて叩きつけを避ける．レベル上げや遺物の準備を整えてから挑む．",
+    status:"未撃破", tries:0 },
 ];
 
-// 一覧
+// 難しさ（1〜5）を★で表す文字列にする
+function stars( level ) {
+  return "★".repeat( level ) + "☆".repeat( 5 - level );
+}
+
+// Read（一覧表示）
+// ?weak=炎 のように弱点を指定すると，その弱点の夜の王だけを表示する
 app.get("/nightlord", (req, res) => {
-  res.render('nightlord/list', {data: nightlord} );
+  const weak = req.query.weak;
+  let list = nightlord;
+  if( weak ) list = nightlord.filter( (row) => row.weak == weak );
+  // 難しさの低い順（おすすめの攻略順）に並べる
+  const sorted = list.slice().sort( (a, b) => a.level - b.level );
+  // 読む人の進み具合をまとめる
+  let tries = 0;
+  for( let row of nightlord ) tries += row.tries;
+  const count = {
+    total: nightlord.length,
+    defeated: nightlord.filter( (row) => row.status == "撃破済み" ).length,
+    tries: tries
+  };
+  // 絞り込みのボタンに出す弱点（登録されているものだけ）
+  const weaks = nightWeaks.filter( (w) => nightlord.some( (row) => row.weak == w ) );
+  res.render('nightlord/list', {data: sorted, count: count, weaks: weaks, weak: weak, stars: stars} );
 });
 
 // Create（新規登録のフォームを表示）
 app.get("/nightlord/create", (req, res) => {
-  res.render('nightlord/new');
+  res.render('nightlord/new', {weaks: nightWeaks, charas: nightCharas} );
 });
 
 // Read（詳細表示）
 app.get("/nightlord/:id", (req, res) => {
   const index = findIndexById( nightlord, req.params.id );
   if( index == -1 ) return res.status(404).send('データが見つかりません');
-  res.render('nightlord/detail', {data: nightlord[ index ]} );
+  res.render('nightlord/detail', {data: nightlord[ index ], stars: stars} );
 });
 
-// Delete（削除）
+// Delete（削除の処理）
 app.get("/nightlord/delete/:id", (req, res) => {
   const index = findIndexById( nightlord, req.params.id );
   if( index != -1 ) nightlord.splice( index, 1 );
   res.redirect('/nightlord');
 });
 
+// フォームから送られた値を，夜の王のデータの形にそろえる
+function nightlordFromForm( body ) {
+  return {
+    title: body.title,
+    name: body.name,
+    weak: body.weak,
+    level: Number( body.level ),
+    chara: body.chara,
+    danger: body.danger,
+    tips: body.tips,
+    status: body.status,
+    tries: Number( body.tries )
+  };
+}
+
 // Create（新規登録の処理）
 app.post("/nightlord", (req, res) => {
-  const id = nextId( nightlord );
-  const name = req.body.name;
-  const status = req.body.status;
-  const tries = Number( req.body.tries );
-  const memo = req.body.memo;
-  nightlord.push( { id: id, name: name, status: status, tries: tries, memo: memo } );
+  const row = nightlordFromForm( req.body );
+  row.id = nextId( nightlord );
+  nightlord.push( row );
   res.redirect('/nightlord');
 });
 
@@ -268,17 +330,16 @@ app.post("/nightlord", (req, res) => {
 app.get("/nightlord/edit/:id", (req, res) => {
   const index = findIndexById( nightlord, req.params.id );
   if( index == -1 ) return res.status(404).send('データが見つかりません');
-  res.render('nightlord/edit', {data: nightlord[ index ]} );
+  res.render('nightlord/edit', {data: nightlord[ index ], weaks: nightWeaks, charas: nightCharas} );
 });
 
 // Update（更新の処理）
 app.post("/nightlord/update/:id", (req, res) => {
   const index = findIndexById( nightlord, req.params.id );
   if( index == -1 ) return res.status(404).send('データが見つかりません');
-  nightlord[index].name = req.body.name;
-  nightlord[index].status = req.body.status;
-  nightlord[index].tries = Number( req.body.tries );
-  nightlord[index].memo = req.body.memo;
+  const row = nightlordFromForm( req.body );
+  row.id = nightlord[index].id;
+  nightlord[index] = row;
   res.redirect('/nightlord');
 });
 

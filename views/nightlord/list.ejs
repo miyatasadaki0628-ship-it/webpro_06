@@ -2,22 +2,54 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <title>ナイトレイン夜の王</title>
+  <title>ナイトレイン夜の王 攻略</title>
+  <link rel="stylesheet" href="/public/css/style.css">
 </head>
-<body>
-  <h2>ナイトレイン夜の王の一覧</h2>
-  <table border="1">
-    <tr><th>ID</th><th>名前</th><th>状態</th><th>挑戦回数</th></tr>
-    <% for( let row of data ) { %>
-    <tr>
-      <td><%= row.id %></td>
-      <td><a href="/nightlord/<%= row.id %>"><%= row.name %></a></td>
-      <td><%= row.status %></td>
-      <td><%= row.tries %></td>
-    </tr>
-    <% } %>
-  </table>
-  <p><a href="/nightlord/create">夜の王を追加する</a></p>
-  <p><a href="/">トップに戻る</a></p>
+<body class="theme-night">
+  <%- include('../partials/header', {current: 'nightlord'}) %>
+  <main>
+    <h1>ナイトレイン夜の王 攻略</h1>
+    <p class="lead">エルデンリング ナイトレインの夜の王を，弱点・注意する技・攻略のコツ・おすすめキャラでまとめています．難しさの低い順に並んでいるので，上から挑むのがおすすめです．</p>
+
+    <div class="progress-box">
+      <div class="progress-text">
+        <strong>あなたの進み具合</strong>
+        <span><%= count.defeated %> / <%= count.total %> 体 撃破 ・ 挑戦 <%= count.tries %> 回</span>
+      </div>
+      <div class="progress"><span style="width: <%= count.total > 0 ? count.defeated / count.total * 100 : 0 %>%"></span></div>
+      <p class="hint">各夜の王の「編集」から，撃破したかどうかと挑戦回数を記録できます．</p>
+    </div>
+
+    <h2>弱点で探す</h2>
+    <div class="filter">
+      <a class="chip <%= weak ? '' : 'on' %>" href="/nightlord">すべて</a>
+      <% for( let w of weaks ) { %>
+      <a class="chip <%= weak == w ? 'on' : '' %>" href="/nightlord?weak=<%= encodeURIComponent(w) %>"><%= w %></a>
+      <% } %>
+    </div>
+
+    <h2><%= weak ? '弱点が「' + weak + '」の夜の王' : '夜の王一覧（おすすめの攻略順）' %></h2>
+    <% if( data.length == 0 ) { %><p class="empty">該当する夜の王はいません．</p><% } %>
+    <div class="cards">
+      <% for( let row of data ) { %>
+      <a class="card lord" href="/nightlord/<%= row.id %>">
+        <div class="lord-head">
+          <span class="weak">弱点 <%= row.weak %></span>
+          <% if( row.status == "撃破済み" ) { %><span class="done">撃破済み</span><% } %>
+        </div>
+        <div class="lord-title"><%= row.title %></div>
+        <div class="name"><%= row.name %></div>
+        <div class="level">難しさ <span class="stars"><%= stars(row.level) %></span></div>
+        <div class="meta">おすすめ：<%= row.chara %></div>
+      </a>
+      <% } %>
+    </div>
+
+    <div class="actions">
+      <a class="btn primary" href="/nightlord/create">＋ 夜の王を追加する</a>
+      <a class="btn" href="/">トップに戻る</a>
+    </div>
+  </main>
+  <%- include('../partials/footer') %>
 </body>
 </html>

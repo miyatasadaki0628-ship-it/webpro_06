@@ -2,22 +2,41 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <title><%= data.name %></title>
+  <title><%= data.name %>の攻略</title>
+  <link rel="stylesheet" href="/public/css/style.css">
 </head>
-<body>
-  <h2><%= data.name %>の詳細</h2>
-  <table border="1">
-    <tr><th>項目</th><th>データ</th></tr>
-    <tr><td>ID</td><td><%= data.id %></td></tr>
-    <tr><td>名前</td><td><%= data.name %></td></tr>
-    <tr><td>状態</td><td><%= data.status %></td></tr>
-    <tr><td>挑戦回数</td><td><%= data.tries %></td></tr>
-    <tr><td>攻略メモ</td><td><%= data.memo %></td></tr>
-  </table>
-  <p>
-    <a href="/nightlord/edit/<%= data.id %>">編集</a>
-    <a href="/nightlord/delete/<%= data.id %>">削除</a>
-    <a href="/nightlord">一覧に戻る</a>
-  </p>
+<body class="theme-night">
+  <%- include('../partials/header', {current: 'nightlord'}) %>
+  <main>
+    <p><a href="/nightlord">← 夜の王一覧</a></p>
+    <div class="lord-title"><%= data.title %></div>
+    <h1><%= data.name %></h1>
+
+    <div class="summary">
+      <div><span class="label">弱点</span><span class="weak big"><%= data.weak %></span></div>
+      <div><span class="label">難しさ</span><span class="stars"><%= stars(data.level) %></span></div>
+      <div><span class="label">おすすめキャラ</span><strong><%= data.chara %></strong></div>
+    </div>
+
+    <section class="guide">
+      <h2>注意する技</h2>
+      <p><%= data.danger %></p>
+      <h2>攻略のコツ</h2>
+      <p><%= data.tips %></p>
+    </section>
+
+    <h2>あなたの記録</h2>
+    <table class="list">
+      <tr><th>撃破</th><td><%= data.status %></td></tr>
+      <tr><th>挑戦回数</th><td><%= data.tries %> 回</td></tr>
+    </table>
+
+    <div class="actions">
+      <a class="btn primary" href="/nightlord/edit/<%= data.id %>">編集（記録をつける）</a>
+      <a class="btn danger" href="/nightlord/delete/<%= data.id %>">削除</a>
+      <a class="btn" href="/nightlord">一覧に戻る</a>
+    </div>
+  </main>
+  <%- include('../partials/footer') %>
 </body>
 </html>
