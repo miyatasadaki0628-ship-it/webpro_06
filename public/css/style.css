@@ -302,6 +302,8 @@ table.list tr:hover td {
      シアン   … 自分（自分の感想・自分にも原因があった・勝ち）と，押せるボタン
      マゼンタ … 相手（他責してきた人・言われたこと・ただの他責だった・負け）
      シルバー … まだ決まっていないもの（まだわからない・未振り返り）
+     金色     … LoLのロゴの色．意味は持たせず，枠線や見出しの線などの飾りにだけ使う
+                （文字の色にすると読みにくいので，文字には使わない）
 */
 
 .theme-lol {
@@ -315,6 +317,8 @@ table.list tr:hover td {
   --main-light: #182a52;
   --enemy: #ff4d8d;       /* マゼンタ：相手 */
   --silver: #c9d3e3;      /* シルバー：未決定 */
+  --gold: #c8aa6e;        /* 金色：LoLのロゴの色（飾りだけに使う） */
+  --gold-dark: #9a7d45;
   background: var(--bg);
   color: var(--text);
 }
@@ -323,15 +327,35 @@ table.list tr:hover td {
 
 .theme-lol .site-header {
   background: #08111f;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 2px solid var(--gold-dark);   /* 金色の飾り線 */
 }
 
 .theme-lol .site-header .logo { color: var(--text); }
+.theme-lol .site-header .logo::before {
+  content: "◆";
+  color: var(--gold);   /* ロゴの横の飾り */
+  margin-right: 6px;
+}
 .theme-lol .site-header nav a { color: var(--sub); opacity: 1; }
 .theme-lol .site-header nav a.current,
 .theme-lol .site-header nav a:hover { color: var(--main); border-bottom-color: var(--main); }
 
-.theme-lol h2 { border-left-color: var(--main); }
+/* 見出しの飾りを金色にする */
+.theme-lol h1 {
+  display: inline-block;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--gold);
+  margin-bottom: 12px;
+}
+
+.theme-lol h2 { border-left-color: var(--gold); }
+
+/* カードの上の縁に細い金色の線を入れる（LoLの画面の枠のような飾り） */
+.theme-lol .stat,
+.theme-lol .card,
+.theme-lol .form {
+  border-top: 2px solid var(--gold-dark);
+}
 
 .theme-lol .stat,
 .theme-lol .card,
