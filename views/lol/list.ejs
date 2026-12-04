@@ -6,6 +6,13 @@
 </head>
 <body>
   <h2>LoL他責記録（他責された記録）の一覧</h2>
+  <p>他責された回数：<%= count.total %>回</p>
+  <ul>
+    <li>ただの他責だった：<%= count.blame %>回</li>
+    <li>自分にも原因があった：<%= count.mine %>回</li>
+    <li>まだわからない：<%= count.unknown %>回</li>
+    <li>未振り返り：<%= count.notyet %>回</li>
+  </ul>
   <table border="1">
     <tr><th>ID</th><th>日付</th><th>チャンピオン</th><th>勝敗</th><th>他責してきた人</th><th>言われたこと</th><th>振り返り</th></tr>
     <% for( let row of data ) { %>

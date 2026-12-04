@@ -104,7 +104,15 @@ let lol = [
 
 // 一覧
 app.get("/lol", (req, res) => {
-  res.render('lol/list', {data: lol} );
+  // 振り返りの結果ごとに件数を数える
+  const count = { total: lol.length, blame: 0, mine: 0, unknown: 0, notyet: 0 };
+  for( let row of lol ) {
+    if( row.review == "ただの他責だった" ) count.blame += 1;
+    else if( row.review == "自分にも原因があった" ) count.mine += 1;
+    else if( row.review == "まだわからない" ) count.unknown += 1;
+    else count.notyet += 1;
+  }
+  res.render('lol/list', {data: lol, count: count} );
 });
 
 // Create（新規登録のフォームを表示）
