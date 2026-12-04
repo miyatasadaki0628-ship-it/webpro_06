@@ -8,7 +8,8 @@
 <body class="theme-night">
   <%- include('../partials/header', {current: 'nightlord'}) %>
   <main>
-    <p><a href="/nightlord">← 夜の王一覧</a></p>
+    <p><a href="/nightlord?mode=<%= encodeURIComponent(data.mode) %>">← 夜の王一覧（<%= data.mode == '深き夜' ? '深き夜' : '通常の出撃' %>）</a></p>
+    <span class="mode-badge <%= data.mode == '深き夜' ? 'deep' : '' %>"><%= data.mode == '深き夜' ? '深き夜' : '通常の出撃' %></span>
     <div class="lord-title"><%= data.title %></div>
     <h1><%= data.name %></h1>
 
@@ -34,7 +35,7 @@
     <div class="actions">
       <a class="btn primary" href="/nightlord/edit/<%= data.id %>">編集（記録をつける）</a>
       <a class="btn danger" href="/nightlord/delete/<%= data.id %>">削除</a>
-      <a class="btn" href="/nightlord">一覧に戻る</a>
+      <a class="btn" href="/nightlord?mode=<%= encodeURIComponent(data.mode) %>">一覧に戻る</a>
     </div>
   </main>
   <%- include('../partials/footer') %>

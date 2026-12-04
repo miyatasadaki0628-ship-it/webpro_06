@@ -2,6 +2,13 @@
 <fieldset>
   <legend>攻略情報</legend>
 
+  <label for="mode">モード</label>
+  <select name="mode" id="mode" required>
+    <% for( let m of modes ) { %>
+    <option value="<%= m %>" <%= d.mode == m ? "selected" : "" %>><%= m == "通常" ? "通常の出撃" : "深き夜" %></option>
+    <% } %>
+  </select>
+
   <label for="title">異名</label>
   <input type="text" name="title" id="title" value="<%= d.title %>" placeholder="例：三つ首の獣" required>
 

@@ -11,7 +11,7 @@
     <h1>夜の王を追加する</h1>
     <p class="lead">攻略情報はみんなに見せる内容です．「あなたの記録」は自分の進み具合をつけるのに使ってください．</p>
     <form class="form" action="/nightlord" method="POST">
-      <%- include('form', {d: {title:"", name:"", weak:"", level:3, chara:"", danger:"", tips:"", status:"未撃破", tries:0}, weaks: weaks, charas: charas}) %>
+      <%- include('form', {d: {title:"", name:"", weak:"", level:3, chara:"", danger:"", tips:"", mode:"通常", status:"未撃破", tries:0}, weaks: weaks, charas: charas, modes: modes}) %>
       <div class="actions">
         <input class="btn primary" type="submit" value="登録">
         <a class="btn" href="/nightlord">やめる</a>

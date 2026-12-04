@@ -735,3 +735,54 @@ table.list tr:hover td {
 }
 
 .theme-night table.list th { width: 30%; }
+
+/* 通常の出撃／深き夜の切り替え（タブ） */
+.tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 2px solid var(--line);
+  margin: 20px 0 0;
+}
+
+.tab {
+  padding: 8px 20px;
+  text-decoration: none;
+  color: var(--sub);
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  font-weight: bold;
+}
+
+.tab:hover { color: var(--text); }
+
+.tab.on {
+  color: var(--main);
+  border-bottom-color: var(--main);
+}
+
+/* 深き夜の説明 */
+.note {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--main);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 16px 0 0;
+}
+
+.note p { margin: 6px 0 0; }
+
+/* 詳細ページのモード表示 */
+.mode-badge {
+  display: inline-block;
+  font-size: 0.8rem;
+  padding: 1px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--sub);
+}
+
+.mode-badge.deep {
+  background: #1d1733;
+  border-color: #1d1733;
+  color: #fff;
+}

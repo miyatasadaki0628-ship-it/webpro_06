@@ -11,9 +11,23 @@
     <h1>ナイトレイン夜の王 攻略</h1>
     <p class="lead">エルデンリング ナイトレインの夜の王を，弱点・注意する技・攻略のコツ・おすすめキャラでまとめています．難しさの低い順に並んでいるので，上から挑むのがおすすめです．</p>
 
+    <div class="tabs">
+      <% for( let m of modes ) { %>
+      <a class="tab <%= mode == m ? 'on' : '' %>" href="/nightlord?mode=<%= encodeURIComponent(m) %>"><%= m == '通常' ? '通常の出撃' : '深き夜' %></a>
+      <% } %>
+    </div>
+
+    <% if( mode == "深き夜" ) { %>
+    <div class="note">
+      <strong>深き夜とは</strong>
+      <p>最後の夜の王「夜を象る者（ナメレス）」を倒すと遊べるようになる高難度モードです．通常の出撃と違って標的の夜の王を選べず，深度が上がると3日目まで誰が出るかわからないこともあります．深度2以降は強化された「常夜の王」が出るので，ダメージカット率を上げておくと安心です．</p>
+      <p>夜の王がわからないときは，<strong>1日目のボスから候補を絞り込む</strong>のがコツです．各夜の王の「攻略のコツ」に，どの1日目ボスのときに出やすいかを書いています．</p>
+    </div>
+    <% } %>
+
     <div class="progress-box">
       <div class="progress-text">
-        <strong>あなたの進み具合</strong>
+        <strong>あなたの進み具合（<%= mode == '通常' ? '通常の出撃' : '深き夜' %>）</strong>
         <span><%= count.defeated %> / <%= count.total %> 体 撃破 ・ 挑戦 <%= count.tries %> 回</span>
       </div>
       <div class="progress"><span style="width: <%= count.total > 0 ? count.defeated / count.total * 100 : 0 %>%"></span></div>
@@ -22,9 +36,9 @@
 
     <h2>弱点で探す</h2>
     <div class="filter">
-      <a class="chip <%= weak ? '' : 'on' %>" href="/nightlord">すべて</a>
+      <a class="chip <%= weak ? '' : 'on' %>" href="/nightlord?mode=<%= encodeURIComponent(mode) %>">すべて</a>
       <% for( let w of weaks ) { %>
-      <a class="chip <%= weak == w ? 'on' : '' %>" href="/nightlord?weak=<%= encodeURIComponent(w) %>"><%= w %></a>
+      <a class="chip <%= weak == w ? 'on' : '' %>" href="/nightlord?mode=<%= encodeURIComponent(mode) %>&weak=<%= encodeURIComponent(w) %>"><%= w %></a>
       <% } %>
     </div>
 

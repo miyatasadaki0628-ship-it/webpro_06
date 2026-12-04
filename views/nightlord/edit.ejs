@@ -11,7 +11,7 @@
     <h1><%= data.name %>の編集</h1>
     <p class="lead">攻略情報はみんなに見せる内容です．「あなたの記録」は自分の進み具合をつけるのに使ってください．</p>
     <form class="form" action="/nightlord/update/<%= data.id %>" method="POST">
-      <%- include('form', {d: data, weaks: weaks, charas: charas}) %>
+      <%- include('form', {d: data, weaks: weaks, charas: charas, modes: modes}) %>
       <div class="actions">
         <input class="btn primary" type="submit" value="更新">
         <a class="btn" href="/nightlord">やめる</a>
