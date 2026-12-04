@@ -7,7 +7,7 @@
 <body>
   <h2>LoL他責記録（他責された記録）の一覧</h2>
   <table border="1">
-    <tr><th>ID</th><th>日付</th><th>チャンピオン</th><th>勝敗</th><th>他責してきた人</th><th>言われたこと</th></tr>
+    <tr><th>ID</th><th>日付</th><th>チャンピオン</th><th>勝敗</th><th>他責してきた人</th><th>言われたこと</th><th>振り返り</th></tr>
     <% for( let row of data ) { %>
     <tr>
       <td><%= row.id %></td>
@@ -16,6 +16,7 @@
       <td><%= row.result %></td>
       <td><%= row.blamer %></td>
       <td><%= row.said %></td>
+      <td><%= row.review %></td>
     </tr>
     <% } %>
   </table>

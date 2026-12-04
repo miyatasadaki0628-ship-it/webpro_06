@@ -97,9 +97,9 @@ app.post("/soymilk/update/:id", (req, res) => {
 // ============================================================
 
 let lol = [
-  { id:1, date:"2026-11-20", champion:"アーリ", role:"ミッド", result:"負け", blamer:"ジャングル", said:"ミッドがローム来ないから負けた", reply:"いや，ガンク一回も来てないだろ" },
-  { id:2, date:"2026-11-22", champion:"アーリ", role:"ミッド", result:"負け", blamer:"ボット", said:"ミッド差", reply:"ボットも0-5だった" },
-  { id:3, date:"2026-11-25", champion:"アーリ", role:"ミッド", result:"勝ち", blamer:"トップ", said:"勝ったけどミッドのせいで危なかった", reply:"" },
+  { id:1, date:"2026-11-20", champion:"アーリ", role:"ミッド", result:"負け", blamer:"ジャングル", said:"ミッドがローム来ないから負けた", reply:"いや，ガンク一回も来てないだろ", review:"ただの他責だった" },
+  { id:2, date:"2026-11-22", champion:"アーリ", role:"ミッド", result:"負け", blamer:"ボット", said:"ミッド差", reply:"ボットも0-5だった", review:"自分にも原因があった" },
+  { id:3, date:"2026-11-25", champion:"アーリ", role:"ミッド", result:"勝ち", blamer:"トップ", said:"勝ったけどミッドのせいで危なかった", reply:"", review:"未振り返り" },
 ]
 
 // 一覧
@@ -136,7 +136,8 @@ app.post("/lol", (req, res) => {
   const blamer = req.body.blamer;
   const said = req.body.said;
   const reply = req.body.reply;
-  lol.push( { id: id, date: date, champion: champion, role: role, result: result, blamer: blamer, said: said, reply: reply } );
+  const review = req.body.review;
+  lol.push( { id: id, date: date, champion: champion, role: role, result: result, blamer: blamer, said: said, reply: reply, review: review } );
   res.redirect('/lol');
 });
 
@@ -158,6 +159,7 @@ app.post("/lol/update/:id", (req, res) => {
   lol[index].blamer = req.body.blamer;
   lol[index].said = req.body.said;
   lol[index].reply = req.body.reply;
+  lol[index].review = req.body.review;
   res.redirect('/lol');
 });
 

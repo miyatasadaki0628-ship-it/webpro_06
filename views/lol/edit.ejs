@@ -52,6 +52,15 @@
       <td><label for="reply">自分の感想</label></td>
       <td><input type="text" name="reply" id="reply" value="<%= data.reply %>"></td>
     </tr>
+    <tr>
+      <td><label for="review">振り返り</label></td>
+      <td><select name="review" id="review" required>
+        <option value="未振り返り" <%= data.review == "未振り返り" ? "selected" : "" %>>未振り返り</option>
+        <option value="ただの他責だった" <%= data.review == "ただの他責だった" ? "selected" : "" %>>ただの他責だった</option>
+        <option value="自分にも原因があった" <%= data.review == "自分にも原因があった" ? "selected" : "" %>>自分にも原因があった</option>
+        <option value="まだわからない" <%= data.review == "まだわからない" ? "selected" : "" %>>まだわからない</option>
+      </select></td>
+    </tr>
     </table>
     <input type="submit" value="更新">
   </form>
