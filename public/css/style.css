@@ -273,6 +273,16 @@ table.list tr:hover td {
   margin-top: 20px;
 }
 
+/* 送信ボタンは横いっぱいにしない */
+.form input[type="submit"] {
+  width: auto;
+  padding: 6px 18px;
+}
+
+.lead + .form {
+  margin-top: 16px;
+}
+
 .actions {
   margin-top: 24px;
 }
@@ -286,32 +296,113 @@ table.list tr:hover td {
   padding: 24px;
 }
 
-/* ========== LoL他責記録だけの色（紺と金） ========== */
+/* ========== LoL他責記録だけのデザイン ==========
+   LoL Guide（https://www.lol-guide.com/）の暗い配色を参考にした．
+   色の意味は次のように決めている．
+     シアン   … 自分（自分の感想・自分にも原因があった・勝ち）と，押せるボタン
+     マゼンタ … 相手（他責してきた人・言われたこと・ただの他責だった・負け）
+     シルバー … まだ決まっていないもの（まだわからない・未振り返り）
+*/
 
 .theme-lol {
-  --bg: #f3f5f9;
-  --text: #1b2433;
-  --sub: #6b7688;
-  --line: #dde3ec;
-  --main: #1e2d4a;
-  --main-light: #e6ebf3;
-  --gold: #c8aa6e;
+  --bg: #0b1730;          /* いちばん奥の背景 */
+  --card: #121f3d;        /* カードの背景 */
+  --raised: #182a52;      /* カードの中で一段明るい部分 */
+  --text: #e8eefb;
+  --sub: #9fb0cc;
+  --line: rgba(201, 211, 227, 0.14);
+  --main: #2fd3e6;        /* シアン：自分・ボタン */
+  --main-light: #182a52;
+  --enemy: #ff4d8d;       /* マゼンタ：相手 */
+  --silver: #c9d3e3;      /* シルバー：未決定 */
+  background: var(--bg);
+  color: var(--text);
 }
+
+.theme-lol a { color: var(--main); }
 
 .theme-lol .site-header {
-  border-bottom: 3px solid var(--gold);
+  background: #08111f;
+  border-bottom: 1px solid var(--line);
 }
 
-.theme-lol .stat .num {
+.theme-lol .site-header .logo { color: var(--text); }
+.theme-lol .site-header nav a { color: var(--sub); opacity: 1; }
+.theme-lol .site-header nav a.current,
+.theme-lol .site-header nav a:hover { color: var(--main); border-bottom-color: var(--main); }
+
+.theme-lol h2 { border-left-color: var(--main); }
+
+.theme-lol .stat,
+.theme-lol .card,
+.theme-lol .form,
+.theme-lol table.list {
+  background: var(--card);
+  border-color: var(--line);
+  box-shadow: none;
+}
+
+.theme-lol .stat .num { color: var(--text); }
+.theme-lol .stat.enemy .num { color: var(--enemy); }
+.theme-lol .stat.self .num { color: var(--main); }
+.theme-lol .stat.undecided .num { color: var(--silver); }
+
+.theme-lol table.list th { background: var(--raised); color: var(--sub); }
+.theme-lol table.list tr:hover td { background: var(--raised); }
+
+.theme-lol .form input,
+.theme-lol .form select {
+  background: var(--bg);
+  color: var(--text);
+  border-color: var(--line);
+}
+
+.theme-lol .btn {
+  background: transparent;
   color: var(--main);
+  border-color: var(--main);
 }
 
-/* 勝ち・負けと振り返りのラベル */
-.badge.win { background: #2f7d5b; color: #fff; }
-.badge.lose { background: #b94a48; color: #fff; }
-.badge.blame { background: #b94a48; color: #fff; }
-.badge.mine { background: #c8aa6e; color: #fff; }
-.badge.unknown { background: #7b8aa3; color: #fff; }
+.theme-lol .btn:hover { background: rgba(47, 211, 230, 0.12); }
+
+.theme-lol .btn.primary {
+  background: var(--main);
+  color: #06202a;
+  font-weight: bold;
+}
+
+.theme-lol .btn.danger { color: var(--enemy); border-color: var(--enemy); }
+
+.theme-lol .site-footer { color: var(--sub); }
+
+/* ラベル：意味ごとに色を決める */
+.theme-lol .badge { background: transparent; border: 1px solid var(--silver); color: var(--silver); }
+.theme-lol .badge.self { border-color: var(--main); color: var(--main); }
+.theme-lol .badge.enemy { border-color: var(--enemy); color: var(--enemy); }
+.theme-lol .badge.undecided { border-style: dashed; }
+
+/* 色の意味の説明 */
+.legend {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+  color: var(--sub);
+  margin: 4px 0 8px;
+}
+
+.legend span::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.legend .self::before { background: var(--main); }
+.legend .enemy::before { background: var(--enemy); }
+.legend .undecided::before { background: var(--silver); }
 
 /* 振り返りの内訳（横に積み上げた棒） */
 .ratio {
@@ -319,13 +410,13 @@ table.list tr:hover td {
   height: 34px;
   border-radius: 8px;
   overflow: hidden;
+  background: var(--card);
   border: 1px solid var(--line);
-  background: #fff;
 }
 
 .ratio .seg {
-  color: #fff;
   font-size: 0.8rem;
+  font-weight: bold;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -333,10 +424,10 @@ table.list tr:hover td {
   overflow: hidden;
 }
 
-.ratio .blame { background: #b94a48; }
-.ratio .mine { background: #c8aa6e; }
-.ratio .unknown { background: #7b8aa3; }
-.ratio .notyet { background: #b9c2d0; color: var(--text); }
+.ratio .enemy { background: var(--enemy); color: #2a0614; }
+.ratio .self { background: var(--main); color: #06202a; }
+.ratio .unknown { background: var(--silver); color: #0b1730; }
+.ratio .notyet { background: var(--raised); color: var(--sub); }
 
 /* 2列に並べる */
 .two-col {
@@ -350,14 +441,13 @@ table.list tr:hover td {
   margin-bottom: 12px;
 }
 
-.empty {
-  color: var(--sub);
-}
+.empty { color: var(--sub); }
 
-/* 言われたこと（吹き出し） */
+/* 言われたこと（相手の言葉なのでマゼンタの線） */
 .bubble {
-  background: var(--main-light);
-  border-radius: 12px;
+  background: var(--raised);
+  border-left: 4px solid var(--enemy);
+  border-radius: 6px;
   padding: 10px 14px;
   margin: 8px 0 10px;
   font-size: 1.05rem;
@@ -373,21 +463,24 @@ table.list tr:hover td {
   display: inline-block;
   font-size: 0.75rem;
   font-weight: bold;
-  background: var(--main);
-  color: #fff;
+  color: var(--enemy);
+  border: 1px solid var(--enemy);
   border-radius: 999px;
-  padding: 1px 8px;
+  padding: 0 8px;
   margin-right: 6px;
   vertical-align: middle;
 }
 
+/* 自分の感想（自分の言葉なのでシアンの線） */
 .reply {
+  border-left: 4px solid var(--main);
+  padding: 2px 12px;
   color: var(--sub);
   font-size: 0.9rem;
   margin-bottom: 8px;
 }
 
-/* よく他責してくるロールのランキング */
+/* よく他責してくるロール（相手なのでマゼンタの棒） */
 .rank-row {
   display: flex;
   align-items: center;
@@ -395,15 +488,12 @@ table.list tr:hover td {
   margin: 6px 0;
 }
 
-.rank-name {
-  width: 90px;
-  font-weight: bold;
-}
+.rank-name { width: 90px; font-weight: bold; }
 
 .rank-bar {
   flex: 1;
-  height: 12px;
-  background: var(--main-light);
+  height: 10px;
+  background: var(--raised);
   border-radius: 999px;
   overflow: hidden;
 }
@@ -411,14 +501,10 @@ table.list tr:hover td {
 .rank-bar span {
   display: block;
   height: 100%;
-  background: var(--gold);
+  background: var(--enemy);
 }
 
-.rank-num {
-  width: 40px;
-  text-align: right;
-  color: var(--sub);
-}
+.rank-num { width: 40px; text-align: right; color: var(--sub); }
 
 /* すべての記録 */
 .records {
@@ -434,13 +520,8 @@ table.list tr:hover td {
   flex-wrap: wrap;
 }
 
-.record-head .date {
-  font-weight: bold;
-}
-
-.record-head .meta {
-  margin: 0;
-}
+.record-head .date { font-weight: bold; }
+.record-head .meta { margin: 0; }
 
 .record-foot {
   display: flex;

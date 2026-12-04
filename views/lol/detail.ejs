@@ -10,7 +10,10 @@
   <main>
     <p><a href="/lol">← LoL他責記録の一覧</a></p>
     <h1><%= data.date %>の他責</h1>
-    <p class="lead"><%= data.champion %>（<%= data.role %>）で <%= data.result %></p>
+    <p class="lead"><%= data.champion %>（<%= data.role %>）
+      <span class="badge <%= data.result == '勝ち' ? 'self' : 'enemy' %>"><%= data.result %></span>
+      <span class="badge <%= data.review == 'ただの他責だった' ? 'enemy' : (data.review == '自分にも原因があった' ? 'self' : 'undecided') %>"><%= data.review %></span>
+    </p>
 
     <div class="bubble big"><span class="who"><%= data.blamer %></span>「<%= data.said %>」</div>
     <% if( data.reply ) { %><div class="reply">自分の感想：<%= data.reply %></div><% } %>
