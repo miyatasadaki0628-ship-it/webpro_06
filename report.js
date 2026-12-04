@@ -93,14 +93,14 @@ app.post("/soymilk/update/:id", (req, res) => {
 
 
 // ============================================================
-// 2. LoL他責記録アプリ
+// 2. LoL他責記録アプリ（自分が他責されたことを記録する）
 // ============================================================
 
 let lol = [
-  { id:1, date:"2026-11-20", champion:"アーリ", role:"ミッド", result:"負け", culprit:"ジャングル", comment:"ガンクが一回も来なかった" },
-  { id:2, date:"2026-11-21", champion:"アーリ", role:"ミッド", result:"勝ち", culprit:"なし", comment:"全員えらい" },
-  { id:3, date:"2026-11-22", champion:"ジンクス", role:"ボット", result:"負け", culprit:"サポート", comment:"ワードを一本も置いていなかった" },
-];
+  { id:1, date:"2026-11-20", champion:"アーリ", role:"ミッド", result:"負け", blamer:"ジャングル", said:"ミッドがローム来ないから負けた", reply:"いや，ガンク一回も来てないだろ" },
+  { id:2, date:"2026-11-22", champion:"アーリ", role:"ミッド", result:"負け", blamer:"ボット", said:"ミッド差", reply:"ボットも0-5だった" },
+  { id:3, date:"2026-11-25", champion:"アーリ", role:"ミッド", result:"勝ち", blamer:"トップ", said:"勝ったけどミッドのせいで危なかった", reply:"" },
+]
 
 // 一覧
 app.get("/lol", (req, res) => {
@@ -133,9 +133,10 @@ app.post("/lol", (req, res) => {
   const champion = req.body.champion;
   const role = req.body.role;
   const result = req.body.result;
-  const culprit = req.body.culprit;
-  const comment = req.body.comment;
-  lol.push( { id: id, date: date, champion: champion, role: role, result: result, culprit: culprit, comment: comment } );
+  const blamer = req.body.blamer;
+  const said = req.body.said;
+  const reply = req.body.reply;
+  lol.push( { id: id, date: date, champion: champion, role: role, result: result, blamer: blamer, said: said, reply: reply } );
   res.redirect('/lol');
 });
 
@@ -154,8 +155,9 @@ app.post("/lol/update/:id", (req, res) => {
   lol[index].champion = req.body.champion;
   lol[index].role = req.body.role;
   lol[index].result = req.body.result;
-  lol[index].culprit = req.body.culprit;
-  lol[index].comment = req.body.comment;
+  lol[index].blamer = req.body.blamer;
+  lol[index].said = req.body.said;
+  lol[index].reply = req.body.reply;
   res.redirect('/lol');
 });
 

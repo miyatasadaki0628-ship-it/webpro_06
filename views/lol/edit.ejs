@@ -34,19 +34,23 @@
       </select></td>
     </tr>
     <tr>
-      <td><label for="culprit">戦犯のロール</label></td>
-      <td><select name="culprit" id="culprit" required>
-        <option value="なし" <%= data.culprit == "なし" ? "selected" : "" %>>なし</option>
-        <option value="トップ" <%= data.culprit == "トップ" ? "selected" : "" %>>トップ</option>
-        <option value="ジャングル" <%= data.culprit == "ジャングル" ? "selected" : "" %>>ジャングル</option>
-        <option value="ミッド" <%= data.culprit == "ミッド" ? "selected" : "" %>>ミッド</option>
-        <option value="ボット" <%= data.culprit == "ボット" ? "selected" : "" %>>ボット</option>
-        <option value="サポート" <%= data.culprit == "サポート" ? "selected" : "" %>>サポート</option>
+      <td><label for="blamer">他責してきた人のロール</label></td>
+      <td><select name="blamer" id="blamer" required>
+        <option value="トップ" <%= data.blamer == "トップ" ? "selected" : "" %>>トップ</option>
+        <option value="ジャングル" <%= data.blamer == "ジャングル" ? "selected" : "" %>>ジャングル</option>
+        <option value="ミッド" <%= data.blamer == "ミッド" ? "selected" : "" %>>ミッド</option>
+        <option value="ボット" <%= data.blamer == "ボット" ? "selected" : "" %>>ボット</option>
+        <option value="サポート" <%= data.blamer == "サポート" ? "selected" : "" %>>サポート</option>
+        <option value="敵チーム" <%= data.blamer == "敵チーム" ? "selected" : "" %>>敵チーム</option>
       </select></td>
     </tr>
     <tr>
-      <td><label for="comment">他責コメント</label></td>
-      <td><input type="text" name="comment" id="comment" value="<%= data.comment %>"></td>
+      <td><label for="said">言われたこと</label></td>
+      <td><input type="text" name="said" id="said" value="<%= data.said %>" required></td>
+    </tr>
+    <tr>
+      <td><label for="reply">自分の感想</label></td>
+      <td><input type="text" name="reply" id="reply" value="<%= data.reply %>"></td>
     </tr>
     </table>
     <input type="submit" value="更新">

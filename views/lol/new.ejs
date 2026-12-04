@@ -2,10 +2,10 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <title>試合の新規登録</title>
+  <title>他責の記録</title>
 </head>
 <body>
-  <h2>試合の新規登録</h2>
+  <h2>他責の記録</h2>
   <form action="/lol" method="POST">
     <table>
     <tr>
@@ -34,19 +34,23 @@
       </select></td>
     </tr>
     <tr>
-      <td><label for="culprit">戦犯のロール</label></td>
-      <td><select name="culprit" id="culprit" required>
-        <option value="なし">なし</option>
+      <td><label for="blamer">他責してきた人のロール</label></td>
+      <td><select name="blamer" id="blamer" required>
         <option value="トップ">トップ</option>
         <option value="ジャングル">ジャングル</option>
         <option value="ミッド">ミッド</option>
         <option value="ボット">ボット</option>
         <option value="サポート">サポート</option>
+        <option value="敵チーム">敵チーム</option>
       </select></td>
     </tr>
     <tr>
-      <td><label for="comment">他責コメント</label></td>
-      <td><input type="text" name="comment" id="comment"></td>
+      <td><label for="said">言われたこと</label></td>
+      <td><input type="text" name="said" id="said" required></td>
+    </tr>
+    <tr>
+      <td><label for="reply">自分の感想</label></td>
+      <td><input type="text" name="reply" id="reply"></td>
     </tr>
     </table>
     <input type="submit" value="登録">
