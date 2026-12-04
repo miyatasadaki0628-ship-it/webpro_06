@@ -1,4 +1,4 @@
-/* レポート用の3つのアプリで共通のスタイル */
+/* 3つのアプリで共通のスタイル */
 
 :root {
   --bg: #faf6ee;          /* 豆乳のようなクリーム色 */
@@ -284,4 +284,167 @@ table.list tr:hover td {
   color: var(--sub);
   font-size: 0.8rem;
   padding: 24px;
+}
+
+/* ========== LoL他責記録だけの色（紺と金） ========== */
+
+.theme-lol {
+  --bg: #f3f5f9;
+  --text: #1b2433;
+  --sub: #6b7688;
+  --line: #dde3ec;
+  --main: #1e2d4a;
+  --main-light: #e6ebf3;
+  --gold: #c8aa6e;
+}
+
+.theme-lol .site-header {
+  border-bottom: 3px solid var(--gold);
+}
+
+.theme-lol .stat .num {
+  color: var(--main);
+}
+
+/* 勝ち・負けと振り返りのラベル */
+.badge.win { background: #2f7d5b; color: #fff; }
+.badge.lose { background: #b94a48; color: #fff; }
+.badge.blame { background: #b94a48; color: #fff; }
+.badge.mine { background: #c8aa6e; color: #fff; }
+.badge.unknown { background: #7b8aa3; color: #fff; }
+
+/* 振り返りの内訳（横に積み上げた棒） */
+.ratio {
+  display: flex;
+  height: 34px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.ratio .seg {
+  color: #fff;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.ratio .blame { background: #b94a48; }
+.ratio .mine { background: #c8aa6e; }
+.ratio .unknown { background: #7b8aa3; }
+.ratio .notyet { background: #b9c2d0; color: var(--text); }
+
+/* 2列に並べる */
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 0 24px;
+}
+
+.card.small {
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+
+.empty {
+  color: var(--sub);
+}
+
+/* 言われたこと（吹き出し） */
+.bubble {
+  background: var(--main-light);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin: 8px 0 10px;
+  font-size: 1.05rem;
+}
+
+.bubble.big {
+  font-size: 1.3rem;
+  padding: 16px 20px;
+  margin-top: 20px;
+}
+
+.bubble .who {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: bold;
+  background: var(--main);
+  color: #fff;
+  border-radius: 999px;
+  padding: 1px 8px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.reply {
+  color: var(--sub);
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+
+/* よく他責してくるロールのランキング */
+.rank-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0;
+}
+
+.rank-name {
+  width: 90px;
+  font-weight: bold;
+}
+
+.rank-bar {
+  flex: 1;
+  height: 12px;
+  background: var(--main-light);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.rank-bar span {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+}
+
+.rank-num {
+  width: 40px;
+  text-align: right;
+  color: var(--sub);
+}
+
+/* すべての記録 */
+.records {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.record-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.record-head .date {
+  font-weight: bold;
+}
+
+.record-head .meta {
+  margin: 0;
+}
+
+.record-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
 }

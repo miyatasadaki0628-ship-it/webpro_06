@@ -3,31 +3,85 @@
 <head>
   <meta charset="utf-8">
   <title>LoL他責記録</title>
+  <link rel="stylesheet" href="/public/css/style.css">
 </head>
-<body>
-  <h2>LoL他責記録（他責された記録）の一覧</h2>
-  <p>他責された回数：<%= count.total %>回</p>
-  <ul>
-    <li>ただの他責だった：<%= count.blame %>回</li>
-    <li>自分にも原因があった：<%= count.mine %>回</li>
-    <li>まだわからない：<%= count.unknown %>回</li>
-    <li>未振り返り：<%= count.notyet %>回</li>
-  </ul>
-  <table border="1">
-    <tr><th>ID</th><th>日付</th><th>チャンピオン</th><th>勝敗</th><th>他責してきた人</th><th>言われたこと</th><th>振り返り</th></tr>
-    <% for( let row of data ) { %>
-    <tr>
-      <td><%= row.id %></td>
-      <td><a href="/lol/<%= row.id %>"><%= row.date %></a></td>
-      <td><%= row.champion %></td>
-      <td><%= row.result %></td>
-      <td><%= row.blamer %></td>
-      <td><%= row.said %></td>
-      <td><%= row.review %></td>
-    </tr>
+<body class="theme-lol">
+  <%- include('../partials/header', {current: 'lol'}) %>
+  <main>
+    <h1>LoL他責記録</h1>
+    <p class="lead">試合中に他責されたことを記録しておき，あとで「本当にただの他責だったのか，自分にも原因があったのか」を振り返るためのアプリです．</p>
+
+    <div class="stats">
+      <div class="stat"><div class="num"><%= count.total %></div><div class="label">他責された回数</div></div>
+      <div class="stat"><div class="num"><%= count.blame %></div><div class="label">ただの他責だった</div></div>
+      <div class="stat"><div class="num"><%= count.mine %></div><div class="label">自分にも原因があった</div></div>
+      <div class="stat"><div class="num"><%= count.notyet %></div><div class="label">まだ振り返っていない</div></div>
+    </div>
+
+    <% if( count.total > 0 ) { %>
+    <h2>振り返りの内訳</h2>
+    <div class="ratio">
+      <% if( count.blame > 0 ) { %><div class="seg blame" style="width: <%= count.blame / count.total * 100 %>%">ただの他責 <%= count.blame %></div><% } %>
+      <% if( count.mine > 0 ) { %><div class="seg mine" style="width: <%= count.mine / count.total * 100 %>%">自分にも原因 <%= count.mine %></div><% } %>
+      <% if( count.unknown > 0 ) { %><div class="seg unknown" style="width: <%= count.unknown / count.total * 100 %>%">わからない <%= count.unknown %></div><% } %>
+      <% if( count.notyet > 0 ) { %><div class="seg notyet" style="width: <%= count.notyet / count.total * 100 %>%">未振り返り <%= count.notyet %></div><% } %>
+    </div>
     <% } %>
-  </table>
-  <p><a href="/lol/create">他責を記録する</a></p>
-  <p><a href="/">トップに戻る</a></p>
+
+    <div class="two-col">
+      <section>
+        <h2>振り返り待ち</h2>
+        <% if( todo.length == 0 ) { %>
+          <p class="empty">振り返っていない記録はありません．</p>
+        <% } %>
+        <% for( let row of todo ) { %>
+        <div class="card small">
+          <div class="meta"><%= row.date %> ／ <%= row.champion %>（<%= row.role %>）</div>
+          <div class="bubble"><span class="who"><%= row.blamer %></span>「<%= row.said %>」</div>
+          <a class="btn primary" href="/lol/edit/<%= row.id %>">振り返る</a>
+        </div>
+        <% } %>
+      </section>
+
+      <section>
+        <h2>よく他責してくるロール</h2>
+        <div class="card small">
+          <% for( let item of blamers ) { %>
+          <div class="rank-row">
+            <span class="rank-name"><%= item.name %></span>
+            <span class="rank-bar"><span style="width: <%= item.count / blamers[0].count * 100 %>%"></span></span>
+            <span class="rank-num"><%= item.count %>回</span>
+          </div>
+          <% } %>
+          <% if( blamers.length == 0 ) { %><p class="empty">まだ記録がありません．</p><% } %>
+        </div>
+      </section>
+    </div>
+
+    <h2>すべての記録（新しい順）</h2>
+    <div class="records">
+      <% for( let row of data ) { %>
+      <div class="card record">
+        <div class="record-head">
+          <span class="date"><%= row.date %></span>
+          <span class="badge <%= row.result == '勝ち' ? 'win' : 'lose' %>"><%= row.result %></span>
+          <span class="meta"><%= row.champion %>（<%= row.role %>）</span>
+        </div>
+        <div class="bubble"><span class="who"><%= row.blamer %></span>「<%= row.said %>」</div>
+        <% if( row.reply ) { %><div class="reply">自分の感想：<%= row.reply %></div><% } %>
+        <div class="record-foot">
+          <span class="badge <%= row.review == 'ただの他責だった' ? 'blame' : (row.review == '自分にも原因があった' ? 'mine' : (row.review == 'まだわからない' ? 'unknown' : '')) %>"><%= row.review %></span>
+          <a href="/lol/<%= row.id %>">詳細を見る →</a>
+        </div>
+      </div>
+      <% } %>
+    </div>
+
+    <div class="actions">
+      <a class="btn primary" href="/lol/create">＋ 他責を記録する</a>
+      <a class="btn" href="/">トップに戻る</a>
+    </div>
+  </main>
+  <%- include('../partials/footer') %>
 </body>
 </html>

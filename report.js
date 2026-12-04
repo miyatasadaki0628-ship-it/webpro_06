@@ -142,7 +142,19 @@ app.get("/lol", (req, res) => {
     else if( row.review == "まだわからない" ) count.unknown += 1;
     else count.notyet += 1;
   }
-  res.render('lol/list', {data: lol, count: count} );
+  // まだ振り返っていない記録だけを取り出す
+  const todo = lol.filter( (row) => row.review == "未振り返り" );
+  // 他責してきたロールごとの回数を数えて，多い順に並べる
+  const blamers = [];
+  for( let row of lol ) {
+    const found = blamers.find( (item) => item.name == row.blamer );
+    if( found ) found.count += 1;
+    else blamers.push( { name: row.blamer, count: 1 } );
+  }
+  blamers.sort( (a, b) => b.count - a.count );
+  // 一覧は日付の新しい順に並べる（元の配列の順番は変えない）
+  const sorted = lol.slice().sort( (a, b) => ( a.date < b.date ? 1 : -1 ) );
+  res.render('lol/list', {data: sorted, count: count, todo: todo, blamers: blamers} );
 });
 
 // Create（新規登録のフォームを表示）

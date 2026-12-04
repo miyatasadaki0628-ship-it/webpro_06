@@ -2,26 +2,39 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <title><%= data.date %></title>
+  <title><%= data.date %>の他責</title>
+  <link rel="stylesheet" href="/public/css/style.css">
 </head>
-<body>
-  <h2><%= data.date %>の詳細</h2>
-  <table border="1">
-    <tr><th>項目</th><th>データ</th></tr>
-    <tr><td>ID</td><td><%= data.id %></td></tr>
-    <tr><td>日付</td><td><%= data.date %></td></tr>
-    <tr><td>自分のチャンピオン</td><td><%= data.champion %></td></tr>
-    <tr><td>自分のロール</td><td><%= data.role %></td></tr>
-    <tr><td>勝敗</td><td><%= data.result %></td></tr>
-    <tr><td>他責してきた人のロール</td><td><%= data.blamer %></td></tr>
-    <tr><td>言われたこと</td><td><%= data.said %></td></tr>
-    <tr><td>自分の感想</td><td><%= data.reply %></td></tr>
-    <tr><td>振り返り</td><td><%= data.review %></td></tr>
-  </table>
-  <p>
-    <a href="/lol/edit/<%= data.id %>">編集</a>
-    <a href="/lol/delete/<%= data.id %>">削除</a>
-    <a href="/lol">一覧に戻る</a>
-  </p>
+<body class="theme-lol">
+  <%- include('../partials/header', {current: 'lol'}) %>
+  <main>
+    <p><a href="/lol">← LoL他責記録の一覧</a></p>
+    <h1><%= data.date %>の他責</h1>
+    <p class="lead"><%= data.champion %>（<%= data.role %>）で <%= data.result %></p>
+
+    <div class="bubble big"><span class="who"><%= data.blamer %></span>「<%= data.said %>」</div>
+    <% if( data.reply ) { %><div class="reply">自分の感想：<%= data.reply %></div><% } %>
+
+    <h2>詳細</h2>
+    <table class="list">
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>ID</td><td><%= data.id %></td></tr>
+      <tr><td>日付</td><td><%= data.date %></td></tr>
+      <tr><td>自分のチャンピオン</td><td><%= data.champion %></td></tr>
+      <tr><td>自分のロール</td><td><%= data.role %></td></tr>
+      <tr><td>勝敗</td><td><%= data.result %></td></tr>
+      <tr><td>他責してきた人のロール</td><td><%= data.blamer %></td></tr>
+      <tr><td>言われたこと</td><td><%= data.said %></td></tr>
+      <tr><td>自分の感想</td><td><%= data.reply ? data.reply : '（なし）' %></td></tr>
+      <tr><td>振り返り</td><td><%= data.review %></td></tr>
+    </table>
+
+    <div class="actions">
+      <a class="btn primary" href="/lol/edit/<%= data.id %>"><%= data.review == '未振り返り' ? '振り返る' : '編集' %></a>
+      <a class="btn danger" href="/lol/delete/<%= data.id %>">削除</a>
+      <a class="btn" href="/lol">一覧に戻る</a>
+    </div>
+  </main>
+  <%- include('../partials/footer') %>
 </body>
 </html>
