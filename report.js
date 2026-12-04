@@ -22,6 +22,13 @@ function findIndexById( array, id ) {
   return array.findIndex( (row) => row.id == id );
 }
 
+// URLとして使ってよい文字列かを確かめる（http:// か https:// で始まるものだけ使う）
+// それ以外（空欄や javascript: など）は空の文字列にして，リンクを表示しないようにする
+function safeUrl( text ) {
+  if( typeof text == "string" && ( text.startsWith("http://") || text.startsWith("https://") ) ) return text;
+  return "";
+}
+
 // トップページ（3つのアプリへのリンク）
 app.get("/", (req, res) => {
   res.render('index');
@@ -36,19 +43,30 @@ app.get("/", (req, res) => {
 const soymilkRanks = [ "殿堂入り", "お気に入り", "ふつう" ];
 
 let soymilk = [
-  { id:1, maker:"キッコーマン", name:"調製豆乳", type:"調製豆乳", rank:"ふつう" },
-  { id:2, maker:"キッコーマン", name:"おいしい無調整豆乳", type:"無調整豆乳", rank:"ふつう" },
-  { id:3, maker:"キッコーマン", name:"豆乳飲料 麦芽コーヒー", type:"豆乳飲料", rank:"殿堂入り" },
-  { id:4, maker:"キッコーマン", name:"豆乳飲料 バナナ", type:"豆乳飲料", rank:"ふつう" },
-  { id:5, maker:"マルサン", name:"調製豆乳", type:"調製豆乳", rank:"ふつう" },
-  { id:6, maker:"キッコーマン", name:"豆乳飲料 ココア", type:"豆乳飲料", rank:"お気に入り" },
-]
+  { id:1, maker:"キッコーマン", name:"調製豆乳", type:"調製豆乳", rank:"ふつう", url:"https://www.kikkoman.co.jp/products/K58/detail/K581000.html", shop:"" },
+  { id:2, maker:"キッコーマン", name:"おいしい無調整豆乳", type:"無調整豆乳", rank:"ふつう", url:"https://www.kikkoman.co.jp/products/K58/detail/K580500.html", shop:"" },
+  { id:3, maker:"キッコーマン", name:"豆乳飲料 麦芽コーヒー", type:"豆乳飲料", rank:"殿堂入り", url:"https://www.kikkoman.co.jp/products/K58/detail/K581500.html", shop:"https://www.kikkoman-shop.com/products/detail/89" },
+  { id:4, maker:"キッコーマン", name:"豆乳飲料 バナナ", type:"豆乳飲料", rank:"ふつう", url:"https://www.kikkoman.co.jp/products/K58/detail/K581506.html", shop:"" },
+  { id:5, maker:"マルサン", name:"調製豆乳", type:"調製豆乳", rank:"ふつう", url:"https://www.marusanai.co.jp/brand/chosei/", shop:"" },
+  { id:6, maker:"キッコーマン", name:"豆乳飲料 ココア", type:"豆乳飲料", rank:"お気に入り", url:"https://www.kikkoman.co.jp/products/K58/detail/K581512.html", shop:"https://www.kikkoman-shop.com/products/detail/119" },
+];
 
 // 一覧
 app.get("/soymilk", (req, res) => {
   // ランクの高い順に並べた一覧を作る（元の配列の順番は変えない）
   const sorted = soymilk.slice().sort( (a, b) => soymilkRanks.indexOf(a.rank) - soymilkRanks.indexOf(b.rank) );
-  res.render('soymilk/list', {data: sorted} );
+  // ページ上部に表示する数を数える
+  const makers = [];
+  for( let row of soymilk ) {
+    if( !makers.includes( row.maker ) ) makers.push( row.maker );
+  }
+  const count = {
+    total: soymilk.length,
+    top: soymilk.filter( (row) => row.rank == "殿堂入り" ).length,
+    fav: soymilk.filter( (row) => row.rank == "お気に入り" ).length,
+    makers: makers.length
+  };
+  res.render('soymilk/list', {data: sorted, count: count} );
 });
 
 // Create（新規登録のフォームを表示）
@@ -77,7 +95,9 @@ app.post("/soymilk", (req, res) => {
   const name = req.body.name;
   const type = req.body.type;
   const rank = req.body.rank;
-  soymilk.push( { id: id, maker: maker, name: name, type: type, rank: rank } );
+  const url = safeUrl( req.body.url );
+  const shop = safeUrl( req.body.shop );
+  soymilk.push( { id: id, maker: maker, name: name, type: type, rank: rank, url: url, shop: shop } );
   res.redirect('/soymilk');
 });
 
@@ -96,6 +116,8 @@ app.post("/soymilk/update/:id", (req, res) => {
   soymilk[index].name = req.body.name;
   soymilk[index].type = req.body.type;
   soymilk[index].rank = req.body.rank;
+  soymilk[index].url = safeUrl( req.body.url );
+  soymilk[index].shop = safeUrl( req.body.shop );
   res.redirect('/soymilk');
 });
 
@@ -108,7 +130,7 @@ let lol = [
   { id:1, date:"2026-11-20", champion:"アーリ", role:"ミッド", result:"負け", blamer:"ジャングル", said:"ミッドがローム来ないから負けた", reply:"いや，ガンク一回も来てないだろ", review:"ただの他責だった" },
   { id:2, date:"2026-11-22", champion:"アーリ", role:"ミッド", result:"負け", blamer:"ボット", said:"ミッド差", reply:"ボットも0-5だった", review:"自分にも原因があった" },
   { id:3, date:"2026-11-25", champion:"アーリ", role:"ミッド", result:"勝ち", blamer:"トップ", said:"勝ったけどミッドのせいで危なかった", reply:"", review:"未振り返り" },
-]
+];
 
 // 一覧
 app.get("/lol", (req, res) => {

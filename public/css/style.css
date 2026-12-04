@@ -1,0 +1,287 @@
+/* レポート用の3つのアプリで共通のスタイル */
+
+:root {
+  --bg: #faf6ee;          /* 豆乳のようなクリーム色 */
+  --card: #ffffff;
+  --text: #3b3026;
+  --sub: #8a7b6b;
+  --line: #e8dfd0;
+  --main: #8b5e34;        /* 麦芽コーヒーのような茶色 */
+  --main-light: #f3e7d6;
+  --gold: #c9a227;
+  --pink: #d9737e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Hiragino Sans", "Noto Sans JP", sans-serif;
+  line-height: 1.7;
+}
+
+a {
+  color: var(--main);
+}
+
+/* ---------- ヘッダー ---------- */
+
+.site-header {
+  background: var(--main);
+  color: #fff;
+}
+
+.site-header .inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.site-header .logo {
+  color: #fff;
+  font-weight: bold;
+  font-size: 1.1rem;
+  text-decoration: none;
+}
+
+.site-header nav a {
+  color: #fff;
+  text-decoration: none;
+  margin-left: 18px;
+  opacity: 0.85;
+}
+
+.site-header nav a:hover,
+.site-header nav a.current {
+  opacity: 1;
+  border-bottom: 2px solid #fff;
+}
+
+/* ---------- 本文 ---------- */
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 20px 48px;
+}
+
+h1 {
+  font-size: 1.8rem;
+  margin: 0 0 4px;
+}
+
+h2 {
+  font-size: 1.3rem;
+  margin: 40px 0 12px;
+  padding-left: 10px;
+  border-left: 5px solid var(--main);
+}
+
+.lead {
+  color: var(--sub);
+  margin: 0 0 8px;
+}
+
+/* ---------- 数字のまとめ ---------- */
+
+.stats {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+.stat {
+  flex: 1;
+  min-width: 140px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 16px;
+}
+
+.stat .num {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: var(--main);
+}
+
+.stat .label {
+  font-size: 0.85rem;
+  color: var(--sub);
+}
+
+/* ---------- カード ---------- */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 2px 6px rgba(59, 48, 38, 0.06);
+}
+
+.card .name {
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin: 8px 0 2px;
+}
+
+.card .meta {
+  color: var(--sub);
+  font-size: 0.9rem;
+  margin-bottom: 14px;
+}
+
+.card.top {
+  border: 2px solid var(--gold);
+}
+
+/* ランクなどのラベル */
+.badge {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: bold;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--main-light);
+  color: var(--main);
+}
+
+.badge.gold {
+  background: var(--gold);
+  color: #fff;
+}
+
+.badge.pink {
+  background: var(--pink);
+  color: #fff;
+}
+
+/* ---------- ボタン ---------- */
+
+.btn {
+  display: inline-block;
+  padding: 6px 14px;
+  margin: 2px 4px 2px 0;
+  border-radius: 8px;
+  border: 1px solid var(--main);
+  background: #fff;
+  color: var(--main);
+  text-decoration: none;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--main-light);
+}
+
+.btn.primary {
+  background: var(--main);
+  color: #fff;
+}
+
+.btn.primary:hover {
+  opacity: 0.9;
+}
+
+.btn.danger {
+  border-color: #b94a48;
+  color: #b94a48;
+}
+
+/* ---------- 表 ---------- */
+
+table.list {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+
+table.list th,
+table.list td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+table.list th {
+  background: var(--main-light);
+  font-size: 0.9rem;
+}
+
+table.list tr:last-child td {
+  border-bottom: none;
+}
+
+table.list tr:hover td {
+  background: #fdfaf4;
+}
+
+/* ---------- フォーム ---------- */
+
+.form {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 24px;
+  max-width: 600px;
+}
+
+.form label {
+  display: block;
+  font-weight: bold;
+  margin: 14px 0 4px;
+}
+
+.form .hint {
+  font-weight: normal;
+  color: var(--sub);
+  font-size: 0.85rem;
+}
+
+.form input,
+.form select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 1rem;
+  background: #fff;
+}
+
+.form .actions {
+  margin-top: 20px;
+}
+
+.actions {
+  margin-top: 24px;
+}
+
+/* ---------- フッター ---------- */
+
+.site-footer {
+  text-align: center;
+  color: var(--sub);
+  font-size: 0.8rem;
+  padding: 24px;
+}

@@ -3,13 +3,34 @@
 <head>
   <meta charset="utf-8">
   <title>Webプログラミング レポート</title>
+  <link rel="stylesheet" href="/public/css/style.css">
 </head>
 <body>
-  <h1>Webプログラミング レポート</h1>
-  <ul>
-    <li><a href="/soymilk">好きな豆乳</a></li>
-    <li><a href="/lol">LoL他責記録</a></li>
-    <li><a href="/nightlord">ナイトレイン夜の王</a></li>
-  </ul>
+  <%- include('partials/header', {current: ''}) %>
+  <main>
+    <h1>Webプログラミング レポート</h1>
+    <p class="lead">3つのWebアプリがあります．どのアプリも，データの一覧表示・詳細表示・追加・編集・削除ができます．</p>
+    <div class="cards">
+      <div class="card">
+        <span class="badge">アプリ 1</span>
+        <div class="name">好きな豆乳</div>
+        <div class="meta">飲んだ豆乳にランクをつけて記録する</div>
+        <a class="btn primary" href="/soymilk">開く</a>
+      </div>
+      <div class="card">
+        <span class="badge">アプリ 2</span>
+        <div class="name">LoL他責記録</div>
+        <div class="meta">他責されたことを記録して，あとで振り返る</div>
+        <a class="btn primary" href="/lol">開く</a>
+      </div>
+      <div class="card">
+        <span class="badge">アプリ 3</span>
+        <div class="name">ナイトレイン夜の王</div>
+        <div class="meta">夜の王の撃破状況と攻略メモを記録する</div>
+        <a class="btn primary" href="/nightlord">開く</a>
+      </div>
+    </div>
+  </main>
+  <%- include('partials/footer') %>
 </body>
 </html>

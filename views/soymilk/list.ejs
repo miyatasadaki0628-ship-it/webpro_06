@@ -3,22 +3,59 @@
 <head>
   <meta charset="utf-8">
   <title>好きな豆乳</title>
+  <link rel="stylesheet" href="/public/css/style.css">
 </head>
 <body>
-  <h2>好きな豆乳の一覧</h2>
-  <table border="1">
-    <tr><th>ランク</th><th>ID</th><th>メーカー</th><th>商品名</th><th>種類</th></tr>
-    <% for( let row of data ) { %>
-    <tr>
-      <td><%= row.rank %></td>
-      <td><%= row.id %></td>
-      <td><%= row.maker %></td>
-      <td><a href="/soymilk/<%= row.id %>"><%= row.name %></a></td>
-      <td><%= row.type %></td>
-    </tr>
-    <% } %>
-  </table>
-  <p><a href="/soymilk/create">豆乳を追加する</a></p>
-  <p><a href="/">トップに戻る</a></p>
+  <%- include('../partials/header', {current: 'soymilk'}) %>
+  <main>
+    <h1>好きな豆乳</h1>
+    <p class="lead">自分が飲んだ豆乳を記録して，ランクをつけています．気になった豆乳は，商品ページから詳しい説明を見たり，購入ページで買ったりできます．</p>
+
+    <div class="stats">
+      <div class="stat"><div class="num"><%= count.total %></div><div class="label">登録した豆乳</div></div>
+      <div class="stat"><div class="num"><%= count.top %></div><div class="label">殿堂入り</div></div>
+      <div class="stat"><div class="num"><%= count.fav %></div><div class="label">お気に入り</div></div>
+      <div class="stat"><div class="num"><%= count.makers %></div><div class="label">メーカーの数</div></div>
+    </div>
+
+    <h2>殿堂入り・お気に入り</h2>
+    <div class="cards">
+      <% for( let row of data ) { %>
+        <% if( row.rank == "殿堂入り" || row.rank == "お気に入り" ) { %>
+        <div class="card <%= row.rank == '殿堂入り' ? 'top' : '' %>">
+          <span class="badge <%= row.rank == '殿堂入り' ? 'gold' : 'pink' %>"><%= row.rank %></span>
+          <div class="name"><%= row.name %></div>
+          <div class="meta"><%= row.maker %> ／ <%= row.type %></div>
+          <a class="btn primary" href="/soymilk/<%= row.id %>">詳細</a>
+          <% if( row.url ) { %><a class="btn" href="<%= row.url %>" target="_blank" rel="noopener">商品ページ</a><% } %>
+          <% if( row.shop ) { %><a class="btn" href="<%= row.shop %>" target="_blank" rel="noopener">購入ページ</a><% } %>
+        </div>
+        <% } %>
+      <% } %>
+    </div>
+
+    <h2>すべての豆乳</h2>
+    <table class="list">
+      <tr><th>ランク</th><th>商品名</th><th>メーカー</th><th>種類</th><th>リンク</th></tr>
+      <% for( let row of data ) { %>
+      <tr>
+        <td><span class="badge <%= row.rank == '殿堂入り' ? 'gold' : (row.rank == 'お気に入り' ? 'pink' : '') %>"><%= row.rank %></span></td>
+        <td><a href="/soymilk/<%= row.id %>"><%= row.name %></a></td>
+        <td><%= row.maker %></td>
+        <td><%= row.type %></td>
+        <td>
+          <% if( row.url ) { %><a href="<%= row.url %>" target="_blank" rel="noopener">商品</a><% } %>
+          <% if( row.shop ) { %><a href="<%= row.shop %>" target="_blank" rel="noopener">購入</a><% } %>
+        </td>
+      </tr>
+      <% } %>
+    </table>
+
+    <div class="actions">
+      <a class="btn primary" href="/soymilk/create">＋ 豆乳を追加する</a>
+      <a class="btn" href="/">トップに戻る</a>
+    </div>
+  </main>
+  <%- include('../partials/footer') %>
 </body>
 </html>

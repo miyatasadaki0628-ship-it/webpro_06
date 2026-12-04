@@ -3,38 +3,45 @@
 <head>
   <meta charset="utf-8">
   <title>豆乳の新規登録</title>
+  <link rel="stylesheet" href="/public/css/style.css">
 </head>
 <body>
-  <h2>豆乳の新規登録</h2>
-  <form action="/soymilk" method="POST">
-    <table>
-    <tr>
-      <td><label for="maker">メーカー</label></td>
-      <td><input type="text" name="maker" id="maker" required></td>
-    </tr>
-    <tr>
-      <td><label for="name">商品名</label></td>
-      <td><input type="text" name="name" id="name" required></td>
-    </tr>
-    <tr>
-      <td><label for="type">種類</label></td>
-      <td><select name="type" id="type" required>
+  <%- include('../partials/header', {current: 'soymilk'}) %>
+  <main>
+    <h1>豆乳の新規登録</h1>
+    <form class="form" action="/soymilk" method="POST">
+      <label for="maker">メーカー</label>
+      <input type="text" name="maker" id="maker" required>
+
+      <label for="name">商品名</label>
+      <input type="text" name="name" id="name" required>
+
+      <label for="type">種類</label>
+      <select name="type" id="type" required>
         <option value="無調整豆乳">無調整豆乳</option>
         <option value="調製豆乳">調製豆乳</option>
         <option value="豆乳飲料">豆乳飲料</option>
-      </select></td>
-    </tr>
-    <tr>
-      <td><label for="rank">ランク</label></td>
-      <td><select name="rank" id="rank" required>
+      </select>
+
+      <label for="rank">ランク</label>
+      <select name="rank" id="rank" required>
         <option value="殿堂入り">殿堂入り</option>
         <option value="お気に入り">お気に入り</option>
         <option value="ふつう" selected>ふつう</option>
-      </select></td>
-    </tr>
-    </table>
-    <input type="submit" value="登録">
-  </form>
-  <p><a href="/soymilk">一覧に戻る</a></p>
+      </select>
+
+      <label for="url">商品ページのURL <span class="hint">（説明が見られるページ．なくても良い）</span></label>
+      <input type="url" name="url" id="url" placeholder="https://">
+
+      <label for="shop">購入ページのURL <span class="hint">（買えるページ．なくても良い）</span></label>
+      <input type="url" name="shop" id="shop" placeholder="https://">
+
+      <div class="actions">
+        <input class="btn primary" type="submit" value="登録">
+        <a class="btn" href="/soymilk">やめる</a>
+      </div>
+    </form>
+  </main>
+  <%- include('../partials/footer') %>
 </body>
 </html>

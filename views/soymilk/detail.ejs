@@ -3,21 +3,39 @@
 <head>
   <meta charset="utf-8">
   <title><%= data.name %></title>
+  <link rel="stylesheet" href="/public/css/style.css">
 </head>
 <body>
-  <h2><%= data.name %>の詳細</h2>
-  <table border="1">
-    <tr><th>項目</th><th>データ</th></tr>
-    <tr><td>ID</td><td><%= data.id %></td></tr>
-    <tr><td>メーカー</td><td><%= data.maker %></td></tr>
-    <tr><td>商品名</td><td><%= data.name %></td></tr>
-    <tr><td>種類</td><td><%= data.type %></td></tr>
-    <tr><td>ランク</td><td><%= data.rank %></td></tr>
-  </table>
-  <p>
-    <a href="/soymilk/edit/<%= data.id %>">編集</a>
-    <a href="/soymilk/delete/<%= data.id %>">削除</a>
-    <a href="/soymilk">一覧に戻る</a>
-  </p>
+  <%- include('../partials/header', {current: 'soymilk'}) %>
+  <main>
+    <p><a href="/soymilk">← 好きな豆乳の一覧</a></p>
+    <span class="badge <%= data.rank == '殿堂入り' ? 'gold' : (data.rank == 'お気に入り' ? 'pink' : '') %>"><%= data.rank %></span>
+    <h1><%= data.name %></h1>
+    <p class="lead"><%= data.maker %> ／ <%= data.type %></p>
+
+    <div class="actions">
+      <% if( data.url ) { %><a class="btn primary" href="<%= data.url %>" target="_blank" rel="noopener">商品ページで説明を見る</a><% } %>
+      <% if( data.shop ) { %><a class="btn primary" href="<%= data.shop %>" target="_blank" rel="noopener">購入ページへ</a><% } %>
+    </div>
+
+    <h2>詳細</h2>
+    <table class="list">
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>ID</td><td><%= data.id %></td></tr>
+      <tr><td>メーカー</td><td><%= data.maker %></td></tr>
+      <tr><td>商品名</td><td><%= data.name %></td></tr>
+      <tr><td>種類</td><td><%= data.type %></td></tr>
+      <tr><td>ランク</td><td><%= data.rank %></td></tr>
+      <tr><td>商品ページ</td><td><%= data.url ? data.url : '（なし）' %></td></tr>
+      <tr><td>購入ページ</td><td><%= data.shop ? data.shop : '（なし）' %></td></tr>
+    </table>
+
+    <div class="actions">
+      <a class="btn" href="/soymilk/edit/<%= data.id %>">編集</a>
+      <a class="btn danger" href="/soymilk/delete/<%= data.id %>">削除</a>
+      <a class="btn" href="/soymilk">一覧に戻る</a>
+    </div>
+  </main>
+  <%- include('../partials/footer') %>
 </body>
 </html>
