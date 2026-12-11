@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>削除の確認</title>
+  <link rel="stylesheet" href="/public/css/style.css">
+</head>
+<body class="theme-night">
+  <%- include('../partials/header', {current: 'nightlord'}) %>
+  <main>
+    <h1>削除の確認</h1>
+    <p class="lead">次の夜の王を削除します．削除すると元に戻せません．</p>
+
+    <div class="card confirm">
+      <div class="lord-title"><%= data.title %>（<%= data.mode == "深き夜" ? "深き夜" : "通常の出撃" %>）</div>
+      <div class="name"><%= data.name %></div>
+      <div class="meta">弱点 <%= data.weak %> ／ おすすめ <%= data.chara %></div>
+    </div>
+
+    <form action="/nightlord/delete/<%= data.id %>" method="POST" class="actions">
+      <input class="btn danger" type="submit" value="削除する">
+      <a class="btn" href="/nightlord/<%= data.id %>">やめる（詳細に戻る）</a>
+    </form>
+  </main>
+  <%- include('../partials/footer') %>
+</body>
+</html>

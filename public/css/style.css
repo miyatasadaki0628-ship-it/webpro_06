@@ -786,3 +786,15 @@ table.list tr:hover td {
   border-color: #1d1733;
   color: #fff;
 }
+
+/* 削除の確認画面 */
+.card.confirm {
+  max-width: 600px;
+  margin-top: 16px;
+  border-left: 4px solid #b94a48;
+}
+
+.btn.danger:hover { background: #fbeaea; }
+.theme-lol .btn.danger:hover { background: rgba(255, 77, 141, 0.12); }
+
+form.actions input.btn { font-family: inherit; }

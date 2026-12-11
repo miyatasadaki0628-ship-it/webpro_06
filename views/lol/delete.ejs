@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>削除の確認</title>
+  <link rel="stylesheet" href="/public/css/style.css">
+</head>
+<body class="theme-lol">
+  <%- include('../partials/header', {current: 'lol'}) %>
+  <main>
+    <h1>削除の確認</h1>
+    <p class="lead">次の記録を削除します．削除すると元に戻せません．</p>
+
+    <div class="card confirm">
+      <div class="meta"><%= data.date %> ／ <%= data.champion %>（<%= data.role %>）／ <%= data.result %></div>
+      <div class="bubble"><span class="who"><%= data.blamer %></span>「<%= data.said %>」</div>
+    </div>
+
+    <form action="/lol/delete/<%= data.id %>" method="POST" class="actions">
+      <input class="btn danger" type="submit" value="削除する">
+      <a class="btn" href="/lol/<%= data.id %>">やめる（詳細に戻る）</a>
+    </form>
+  </main>
+  <%- include('../partials/footer') %>
+</body>
+</html>

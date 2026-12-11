@@ -81,8 +81,15 @@ app.get("/soymilk/:id", (req, res) => {
   res.render('soymilk/detail', {data: soymilk[ index ]} );
 });
 
-// Delete（削除）
+// Delete（削除の確認画面を表示）
 app.get("/soymilk/delete/:id", (req, res) => {
+  const index = findIndexById( soymilk, req.params.id );
+  if( index == -1 ) return res.status(404).send('データが見つかりません');
+  res.render('soymilk/delete', {data: soymilk[ index ]} );
+});
+
+// Delete（削除の処理）
+app.post("/soymilk/delete/:id", (req, res) => {
   const index = findIndexById( soymilk, req.params.id );
   if( index != -1 ) soymilk.splice( index, 1 );
   res.redirect('/soymilk');
@@ -169,8 +176,15 @@ app.get("/lol/:id", (req, res) => {
   res.render('lol/detail', {data: lol[ index ]} );
 });
 
-// Delete（削除）
+// Delete（削除の確認画面を表示）
 app.get("/lol/delete/:id", (req, res) => {
+  const index = findIndexById( lol, req.params.id );
+  if( index == -1 ) return res.status(404).send('データが見つかりません');
+  res.render('lol/delete', {data: lol[ index ]} );
+});
+
+// Delete（削除の処理）
+app.post("/lol/delete/:id", (req, res) => {
   const index = findIndexById( lol, req.params.id );
   if( index != -1 ) lol.splice( index, 1 );
   res.redirect('/lol');
@@ -333,8 +347,15 @@ app.get("/nightlord/:id", (req, res) => {
   res.render('nightlord/detail', {data: nightlord[ index ], stars: stars} );
 });
 
-// Delete（削除の処理）
+// Delete（削除の確認画面を表示）
 app.get("/nightlord/delete/:id", (req, res) => {
+  const index = findIndexById( nightlord, req.params.id );
+  if( index == -1 ) return res.status(404).send('データが見つかりません');
+  res.render('nightlord/delete', {data: nightlord[ index ]} );
+});
+
+// Delete（削除の処理）
+app.post("/nightlord/delete/:id", (req, res) => {
   const index = findIndexById( nightlord, req.params.id );
   if( index == -1 ) return res.redirect('/nightlord');
   const mode = nightlord[index].mode;

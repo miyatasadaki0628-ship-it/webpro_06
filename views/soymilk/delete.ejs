@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>削除の確認</title>
+  <link rel="stylesheet" href="/public/css/style.css">
+</head>
+<body>
+  <%- include('../partials/header', {current: 'soymilk'}) %>
+  <main>
+    <h1>削除の確認</h1>
+    <p class="lead">次の豆乳を削除します．削除すると元に戻せません．</p>
+
+    <div class="card confirm">
+      <div class="name"><%= data.name %></div>
+      <div class="meta"><%= data.maker %> ／ <%= data.type %> ／ <%= data.rank %></div>
+    </div>
+
+    <form action="/soymilk/delete/<%= data.id %>" method="POST" class="actions">
+      <input class="btn danger" type="submit" value="削除する">
+      <a class="btn" href="/soymilk/<%= data.id %>">やめる（詳細に戻る）</a>
+    </form>
+  </main>
+  <%- include('../partials/footer') %>
+</body>
+</html>
