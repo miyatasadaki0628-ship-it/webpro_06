@@ -11,19 +11,24 @@
   - [x] ページ遷移図の作成 :writing_hand:
   - [x] ページ構造の決定
   - [x] ドキュメントの構成の検討 :thinking:
-  - [ ] 概要 :writing_hand:
-  - [ ] HTTPメソッドとリソース名一覧 :writing_hand:
-  - [ ] データ構造 :writing_hand:
-  - [ ] リソース名ごとの機能の詳細 :writing_hand:
-  - [ ] 授業で説明していない技術の概要と採用理由 :writing_hand:
+  - [x] 概要 :writing_hand:
+  - [x] HTTPメソッドとリソース名一覧 :writing_hand:
+  - [x] データ構造 :writing_hand:
+  - [x] リソース名ごとの機能の詳細 :writing_hand:
+  - [x] 授業で説明していない技術の概要と採用理由 :writing_hand:
+  - [ ] spec.md（3つのアプリをまとめた下書き）を，アプリごとの3つの仕様書に分ける :writing_hand:
+  - [ ] 最後にプログラムと仕様書の内容がずれていないか確認する :thinking:
 - [ ] プログラムの作業
   - [x] 好きな豆乳アプリのCRUD :computer:
   - [x] LoL他責記録アプリのCRUD :computer:
   - [x] ナイトレイン夜の王アプリのCRUD :computer:
   - [x] トップページ :computer:
   - [x] URLをIDに統一 :computer:
+  - [x] CSSで見た目を整える（共通のヘッダー・フッター，サイト名「趣味の記録帳」）:computer:
+  - [x] 好きな豆乳：ランク順の表示，商品ページ・購入ページへのリンク :computer:
+  - [x] LoL他責記録：振り返りの集計，振り返り待ち，ロール別の回数，LoL Guide を参考にした配色 :computer:
+  - [x] ナイトレイン夜の王：教える用の攻略サイトに作り直し，弱点での絞り込み，深き夜モード :computer:
   - [ ] 削除前の確認ページ :computer:
-  - [ ] CSSで見た目を整える :computer:
 - [ ] 管理者向けドキュメントの作業
   - [ ] インストールから起動までの手順確認 :computer:
   - [ ] インストール方法 :writing_hand:
@@ -42,4 +47,5 @@
   - [ ] データ追加 :writing_hand:
   - [ ] データ削除 :writing_hand:
   - [ ] データ編集 :writing_hand:
+- [ ] GitHub に push する（たまっているコミットを送る）:computer:
 - [ ] 提出 :tada:
